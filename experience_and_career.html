@@ -248,6 +248,35 @@
       background: #e2e8f0;
     }
 
+    .header-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .toggle-continuous {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-continuous input {
+      accent-color: #2563eb;
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
     .word-list {
       display: grid;
       gap: 12px;
@@ -606,7 +635,13 @@
     <div class="section pronunciation-section">
       <div class="pronunciation-header">
         <h2>3. Pronunciation Practice (Luyện phát âm)</h2>
-        <button class="btn-reset" id="resetCountsBtn" type="button">Reset số lần đúng</button>
+        <div class="header-controls">
+          <label class="toggle-continuous" title="Tự động nghe tiếp sau mỗi lần đọc (dù đúng hay sai), bấm lại nút đang nghe để dừng">
+            <input type="checkbox" id="continuousModeToggle" checked />
+            🔁 Nói liên tục
+          </label>
+          <button class="btn-reset" id="resetCountsBtn" type="button">Reset số lần đúng</button>
+        </div>
       </div>
       <div class="word-list" id="wordList"></div>
       <p class="note" id="speechSupportNote">
@@ -765,8 +800,29 @@
         next();
       }
 
+      const continuousToggleEl = document.getElementById("continuousModeToggle");
       let activeRecognition = null;
       let activeResetUI = null;
+      let activeBtnEl = null;
+      let activeSessionId = 0;
+      let restartTimer = null;
+
+      function stopListening() {
+        activeSessionId++;
+        if (restartTimer) {
+          clearTimeout(restartTimer);
+          restartTimer = null;
+        }
+        if (activeRecognition) {
+          try { activeRecognition.abort(); } catch (e) {}
+          activeRecognition = null;
+        }
+        if (activeResetUI) {
+          activeResetUI();
+          activeResetUI = null;
+        }
+        activeBtnEl = null;
+      }
 
       function startListening(opts) {
         const targetLabel = opts.targetLabel;
@@ -785,20 +841,17 @@
           return;
         }
 
-        if (activeRecognition) {
-          try { activeRecognition.abort(); } catch (e) {}
-          activeRecognition = null;
-        }
-        if (activeResetUI) {
-          activeResetUI();
-          activeResetUI = null;
+        if (activeBtnEl === btnEl) {
+          stopListening();
+          feedbackEl.className = "word-feedback";
+          feedbackEl.textContent = "Đã dừng luyện \"" + targetLabel + "\".";
+          return;
         }
 
-        const recognition = new SpeechRecognition();
-        recognition.lang = "en-US";
-        recognition.interimResults = false;
-        recognition.maxAlternatives = 5;
-        activeRecognition = recognition;
+        stopListening();
+
+        const sessionId = ++activeSessionId;
+        activeBtnEl = btnEl;
 
         function resetUI() {
           containerEl.classList.remove("listening");
@@ -807,74 +860,111 @@
         }
         activeResetUI = resetUI;
 
-        containerEl.classList.remove("correct", "wrong");
-        containerEl.classList.add("listening");
-        btnEl.classList.add("active");
-        renderBtnListening();
         feedbackEl.className = "word-feedback info";
         feedbackEl.textContent = "Hãy đọc \"" + targetLabel + "\" vào micro...";
 
-        let handled = false;
+        function launchOnce() {
+          if (sessionId !== activeSessionId) return;
 
-        recognition.onresult = function (event) {
-          handled = true;
-          const results = event.results[0];
-          const transcripts = [];
-          for (let i = 0; i < results.length; i++) {
-            transcripts.push(normalize(results[i].transcript));
-          }
+          const recognition = new SpeechRecognition();
+          recognition.lang = "en-US";
+          recognition.interimResults = false;
+          recognition.maxAlternatives = 5;
+          activeRecognition = recognition;
 
-          const isMatch = transcripts.some(function (t) {
-            const tokens = t.split(" ");
-            return acceptList.some(function (acc) {
-              return t === acc || tokens.includes(acc);
+          containerEl.classList.add("listening");
+          btnEl.classList.add("active");
+          renderBtnListening();
+
+          let shouldContinue = continuousToggleEl && continuousToggleEl.checked;
+          let fatalError = false;
+
+          recognition.onresult = function (event) {
+            if (sessionId !== activeSessionId) return;
+            const results = event.results[0];
+            const transcripts = [];
+            for (let i = 0; i < results.length; i++) {
+              transcripts.push(normalize(results[i].transcript));
+            }
+
+            const isMatch = transcripts.some(function (t) {
+              const tokens = t.split(" ");
+              return acceptList.some(function (acc) {
+                return t === acc || tokens.includes(acc);
+              });
             });
-          });
 
-          resetUI();
-          if (activeResetUI === resetUI) activeResetUI = null;
+            const heard = results[0] ? results[0].transcript.trim() : "";
+            containerEl.classList.remove("correct", "wrong");
 
-          const heard = results[0] ? results[0].transcript.trim() : "";
+            if (isMatch) {
+              counts[countKey] = (counts[countKey] || 0) + 1;
+              saveCounts(counts);
+              onMatched(counts[countKey]);
+              containerEl.classList.add("correct");
+              feedbackEl.className = "word-feedback ok";
+              feedbackEl.textContent = "Chính xác \"" + targetLabel + "\"! Nghe được: \"" + heard + "\" (+1 lần đúng)" + (shouldContinue ? " — Nói tiếp..." : "");
+            } else {
+              containerEl.classList.add("wrong");
+              feedbackEl.className = "word-feedback err";
+              feedbackEl.textContent = "Chưa khớp \"" + targetLabel + "\" (nghe được: \"" + heard + "\")." + (shouldContinue ? " Đọc lại luôn nhé..." : " Thử lại nhé!");
+            }
+          };
 
-          if (isMatch) {
-            counts[countKey] = (counts[countKey] || 0) + 1;
-            saveCounts(counts);
-            onMatched(counts[countKey]);
-            containerEl.classList.add("correct");
-            feedbackEl.className = "word-feedback ok";
-            feedbackEl.textContent = "Chính xác \"" + targetLabel + "\"! Nghe được: \"" + heard + "\" (+1 lần đúng)";
-          } else {
-            containerEl.classList.add("wrong");
-            feedbackEl.className = "word-feedback err";
-            feedbackEl.textContent = "Chưa khớp \"" + targetLabel + "\" (nghe được: \"" + heard + "\"). Thử lại nhé!";
-          }
-        };
+          recognition.onerror = function (event) {
+            if (sessionId !== activeSessionId) return;
+            if (event.error === "aborted") {
+              fatalError = true;
+              return;
+            }
+            if (event.error === "not-allowed" || event.error === "service-not-allowed" || event.error === "audio-capture") {
+              fatalError = true;
+              feedbackEl.className = "word-feedback err";
+              feedbackEl.textContent = event.error === "audio-capture"
+                ? "Không tìm thấy micro trên thiết bị."
+                : "Chưa cấp quyền micro. Hãy cho phép micro trên trình duyệt.";
+            } else if (event.error === "no-speech") {
+              if (!shouldContinue) {
+                feedbackEl.className = "word-feedback err";
+                feedbackEl.textContent = "Không nghe thấy giọng nói. Hãy thử lại.";
+              }
+            } else {
+              fatalError = true;
+              feedbackEl.className = "word-feedback err";
+              feedbackEl.textContent = "Lỗi nhận diện: " + event.error;
+            }
+          };
 
-        recognition.onerror = function (event) {
-          handled = true;
-          resetUI();
-          if (activeResetUI === resetUI) activeResetUI = null;
-          feedbackEl.className = "word-feedback err";
-          if (event.error === "not-allowed" || event.error === "service-not-allowed") {
-            feedbackEl.textContent = "Chưa cấp quyền micro. Hãy cho phép micro trên trình duyệt.";
-          } else if (event.error === "no-speech") {
-            feedbackEl.textContent = "Không nghe thấy giọng nói. Hãy thử lại.";
-          } else {
-            feedbackEl.textContent = "Lỗi nhận diện: " + event.error;
-          }
-        };
+          recognition.onend = function () {
+            if (activeRecognition === recognition) {
+              activeRecognition = null;
+            }
+            if (sessionId !== activeSessionId) return;
 
-        recognition.onend = function () {
-          if (!handled) {
+            shouldContinue = continuousToggleEl && continuousToggleEl.checked;
+            if (shouldContinue && !fatalError) {
+              restartTimer = setTimeout(function () {
+                restartTimer = null;
+                launchOnce();
+              }, 220);
+            } else {
+              resetUI();
+              if (activeResetUI === resetUI) activeResetUI = null;
+              if (activeBtnEl === btnEl) activeBtnEl = null;
+            }
+          };
+
+          try {
+            recognition.start();
+          } catch (e) {
+            fatalError = true;
             resetUI();
             if (activeResetUI === resetUI) activeResetUI = null;
+            if (activeBtnEl === btnEl) activeBtnEl = null;
           }
-          if (activeRecognition === recognition) {
-            activeRecognition = null;
-          }
-        };
+        }
 
-        recognition.start();
+        launchOnce();
       }
 
       function renderWords() {
@@ -974,7 +1064,7 @@
                 feedbackEl: feedback,
                 renderBtnIdle: renderMicIdle,
                 renderBtnListening: function () {
-                  micBtn.innerHTML = "<span>...</span>";
+                  micBtn.innerHTML = "<span>⏹</span>";
                 },
                 onMatched: function () {
                   renderMicIdle();
@@ -1038,7 +1128,7 @@
                 speakBtn.textContent = "🎤 Nói";
               },
               renderBtnListening: function () {
-                speakBtn.textContent = "Đang nghe...";
+                speakBtn.textContent = "⏹ Dừng";
               },
               onMatched: function (newCount) {
                 countBadge.textContent = "Đúng: " + newCount + " lần";
@@ -1058,6 +1148,7 @@
       }
 
       document.getElementById("resetCountsBtn").addEventListener("click", function () {
+        stopListening();
         counts = {};
         saveCounts(counts);
         renderWords();
