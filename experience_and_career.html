@@ -390,21 +390,12 @@
 
     .syllable-chip {
       display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      padding: 6px 10px;
+      align-items: stretch;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       background: #f8fafc;
-      cursor: pointer;
+      overflow: hidden;
       transition: all 0.15s ease;
-      font-family: inherit;
-    }
-
-    .syllable-chip:hover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
     }
 
     .syllable-chip.stress {
@@ -417,6 +408,77 @@
       background: #dbeafe;
       transform: translateY(-1px);
       box-shadow: 0 2px 6px rgba(37, 99, 235, 0.2);
+    }
+
+    .syllable-chip.listening {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .syllable-chip.correct {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+
+    .syllable-chip.wrong {
+      border-color: #d97706;
+      background: #fffbeb;
+    }
+
+    .syllable-play {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      padding: 6px 9px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s ease;
+    }
+
+    .syllable-play:hover {
+      background: rgba(37, 99, 235, 0.08);
+    }
+
+    .syllable-mic {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      padding: 4px 8px;
+      border: none;
+      border-left: 1px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.7);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+      min-width: 34px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .syllable-mic:hover {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .syllable-mic.active {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .syllable-mic-count {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #15803d;
+      line-height: 1;
+    }
+
+    .syllable-mic.active .syllable-mic-count {
+      color: #ffffff;
     }
 
     .syllable-chunk {
@@ -548,7 +610,7 @@
       </div>
       <div class="word-list" id="wordList"></div>
       <p class="note" id="speechSupportNote">
-        * Bấm vào <strong>từng thẻ âm</strong> để nghe riêng âm đó, bấm <strong>🧩 Từng âm</strong> để nghe chậm từng âm rồi ghép lại thành từ hoàn chỉnh, bấm <strong>🔊 Nghe</strong> để nghe cả từ, sau đó bấm <strong>🎤 Nói</strong> để luyện đọc (tự động cộng <strong>+1 lần đúng</strong> vào <code>localStorage</code>).
+        * Bấm vào <strong>từng thẻ âm</strong> để nghe riêng âm đó, bấm <strong>🎤</strong> ngay trên thẻ âm để <strong>tập nói từng âm</strong>, bấm <strong>🧩 Từng âm</strong> để nghe ghép nối, hoặc bấm <strong>🔊 Nghe</strong> / <strong>🎤 Nói</strong> để luyện cả từ (lưu số lần đúng vào <code>localStorage</code>).
       </p>
     </div>
   </div>
@@ -563,10 +625,10 @@
           meaning: "đã tốt nghiệp",
           tip: "Mẹo: Nhấn âm 1 (grăj), nối nhẹ u + ây + tịt.",
           syllables: [
-            { text: "grad", ipa: "/ˈɡrædʒ/", vi: "grăj", tts: "grad", stress: true },
-            { text: "u", ipa: "/u/", vi: "iu", tts: "you" },
-            { text: "a", ipa: "/eɪ/", vi: "ây", tts: "ay" },
-            { text: "ted", ipa: "/tɪd/", vi: "tịt", tts: "tid" }
+            { text: "grad", ipa: "/ˈɡrædʒ/", vi: "grăj", tts: "grad", stress: true, accept: ["grad", "grudge", "grab", "glad", "brad", "grads"] },
+            { text: "u", ipa: "/u/", vi: "iu", tts: "you", accept: ["you", "u", "oo", "ew", "hue"] },
+            { text: "a", ipa: "/eɪ/", vi: "ây", tts: "ay", accept: ["a", "ay", "hey", "ei", "eight", "age"] },
+            { text: "ted", ipa: "/tɪd/", vi: "tịt", tts: "tid", accept: ["ted", "tid", "did", "dead", "tit"] }
           ]
         },
         {
@@ -575,8 +637,8 @@
           meaning: "chuyên gia",
           tip: "Mẹo: Tách rõ 'ek' (có âm k) + 'spơrt' (s + p + cong lưỡi r + t).",
           syllables: [
-            { text: "ex", ipa: "/ˈek/", vi: "ếch", tts: "eck", stress: true },
-            { text: "pert", ipa: "/spɜːrt/", vi: "spơrt", tts: "spurt" }
+            { text: "ex", ipa: "/ˈek/", vi: "ếch", tts: "eck", stress: true, accept: ["ex", "x", "eck", "egg", "ache", "hex", "act"] },
+            { text: "pert", ipa: "/spɜːrt/", vi: "spơrt", tts: "spurt", accept: ["spurt", "sport", "spirt", "pert", "part", "expert"] }
           ]
         },
         {
@@ -585,8 +647,8 @@
           meaning: "các vấn đề",
           tip: "Mẹo: Chu môi đọc 'ít-sh' rồi nối 'u-z' (rung âm z cuối).",
           syllables: [
-            { text: "iss", ipa: "/ˈɪʃ/", vi: "ít-sh", tts: "ish", stress: true },
-            { text: "ues", ipa: "/uːz/", vi: "u-z", tts: "ooze" }
+            { text: "iss", ipa: "/ˈɪʃ/", vi: "ít-sh", tts: "ish", stress: true, accept: ["ish", "is", "itch", "fish", "issue", "issues"] },
+            { text: "ues", ipa: "/uːz/", vi: "u-z", tts: "ooze", accept: ["ooze", "use", "ooz", "ewes", "whose", "you", "choose"] }
           ]
         },
         {
@@ -595,10 +657,10 @@
           meaning: "chịu trách nhiệm",
           tip: "Mẹo: Nhấn mạnh âm 2 'spón', các âm sau đọc nhẹ và lướt.",
           syllables: [
-            { text: "re", ipa: "/rɪ/", vi: "rì", tts: "ri" },
-            { text: "spon", ipa: "/ˈspɒn/", vi: "spón", tts: "spon", stress: true },
-            { text: "si", ipa: "/sə/", vi: "sờ", tts: "suh" },
-            { text: "ble", ipa: "/bəl/", vi: "bồl", tts: "bull" }
+            { text: "re", ipa: "/rɪ/", vi: "rì", tts: "ri", accept: ["ri", "re", "ree", "ray", "read", "real"] },
+            { text: "spon", ipa: "/ˈspɒn/", vi: "spón", tts: "spon", stress: true, accept: ["spon", "spawn", "spun", "spoon", "spot", "upon"] },
+            { text: "si", ipa: "/sə/", vi: "sờ", tts: "suh", accept: ["suh", "sir", "so", "see", "say", "the", "a"] },
+            { text: "ble", ipa: "/bəl/", vi: "bồl", tts: "bull", accept: ["bull", "ball", "bowl", "ble", "bill", "bell", "able"] }
           ]
         },
         {
@@ -607,12 +669,12 @@
           meaning: "trách nhiệm",
           tip: "Mẹo: Nhấn phụ ở 'spòn', nhấn chính ở 'bíl'.",
           syllables: [
-            { text: "re", ipa: "/rɪ/", vi: "rì", tts: "ri" },
-            { text: "spon", ipa: "/ˌspɒn/", vi: "spòn", tts: "spon" },
-            { text: "si", ipa: "/sə/", vi: "sờ", tts: "suh" },
-            { text: "bi", ipa: "/ˈbɪl/", vi: "bíl", tts: "bill", stress: true },
-            { text: "li", ipa: "/ə/", vi: "ờ", tts: "uh" },
-            { text: "ty", ipa: "/ti/", vi: "ti", tts: "tee" }
+            { text: "re", ipa: "/rɪ/", vi: "rì", tts: "ri", accept: ["ri", "re", "ree", "ray", "read", "real"] },
+            { text: "spon", ipa: "/ˌspɒn/", vi: "spòn", tts: "spon", accept: ["spon", "spawn", "spun", "spoon", "spot", "upon"] },
+            { text: "si", ipa: "/sə/", vi: "sờ", tts: "suh", accept: ["suh", "sir", "so", "see", "say", "the", "a"] },
+            { text: "bi", ipa: "/ˈbɪl/", vi: "bíl", tts: "bill", stress: true, accept: ["bill", "bi", "build", "be", "bell"] },
+            { text: "li", ipa: "/ə/", vi: "ờ", tts: "uh", accept: ["uh", "a", "li", "lee", "la"] },
+            { text: "ty", ipa: "/ti/", vi: "ti", tts: "tee", accept: ["tee", "tea", "t", "ti", "ty"] }
           ]
         }
       ];
@@ -704,8 +766,19 @@
       }
 
       let activeRecognition = null;
+      let activeResetUI = null;
 
-      function startListening(word, cardEl, speakBtnEl, feedbackEl, countEl) {
+      function startListening(opts) {
+        const targetLabel = opts.targetLabel;
+        const acceptList = opts.acceptList.map(normalize);
+        const countKey = opts.countKey;
+        const containerEl = opts.containerEl;
+        const btnEl = opts.btnEl;
+        const feedbackEl = opts.feedbackEl;
+        const renderBtnIdle = opts.renderBtnIdle;
+        const renderBtnListening = opts.renderBtnListening;
+        const onMatched = opts.onMatched;
+
         if (!SpeechRecognition) {
           feedbackEl.className = "word-feedback err";
           feedbackEl.textContent = "Trình duyệt này không hỗ trợ micro nhận diện giọng nói.";
@@ -716,6 +789,10 @@
           try { activeRecognition.abort(); } catch (e) {}
           activeRecognition = null;
         }
+        if (activeResetUI) {
+          activeResetUI();
+          activeResetUI = null;
+        }
 
         const recognition = new SpeechRecognition();
         recognition.lang = "en-US";
@@ -723,12 +800,19 @@
         recognition.maxAlternatives = 5;
         activeRecognition = recognition;
 
-        cardEl.classList.remove("correct", "wrong");
-        cardEl.classList.add("listening");
-        speakBtnEl.classList.add("active");
-        speakBtnEl.textContent = "Đang nghe...";
+        function resetUI() {
+          containerEl.classList.remove("listening");
+          btnEl.classList.remove("active");
+          renderBtnIdle();
+        }
+        activeResetUI = resetUI;
+
+        containerEl.classList.remove("correct", "wrong");
+        containerEl.classList.add("listening");
+        btnEl.classList.add("active");
+        renderBtnListening();
         feedbackEl.className = "word-feedback info";
-        feedbackEl.textContent = "Hãy đọc từ \"" + word + "\" vào micro...";
+        feedbackEl.textContent = "Hãy đọc \"" + targetLabel + "\" vào micro...";
 
         let handled = false;
 
@@ -740,36 +824,36 @@
             transcripts.push(normalize(results[i].transcript));
           }
 
-          const target = normalize(word);
           const isMatch = transcripts.some(function (t) {
-            return t === target || t.split(" ").includes(target);
+            const tokens = t.split(" ");
+            return acceptList.some(function (acc) {
+              return t === acc || tokens.includes(acc);
+            });
           });
 
-          cardEl.classList.remove("listening");
-          speakBtnEl.classList.remove("active");
-          speakBtnEl.textContent = "🎤 Nói";
+          resetUI();
+          if (activeResetUI === resetUI) activeResetUI = null;
 
           const heard = results[0] ? results[0].transcript.trim() : "";
 
           if (isMatch) {
-            counts[word] = (counts[word] || 0) + 1;
+            counts[countKey] = (counts[countKey] || 0) + 1;
             saveCounts(counts);
-            countEl.textContent = "Đúng: " + counts[word] + " lần";
-            cardEl.classList.add("correct");
+            onMatched(counts[countKey]);
+            containerEl.classList.add("correct");
             feedbackEl.className = "word-feedback ok";
-            feedbackEl.textContent = "Chính xác! Nghe được: \"" + heard + "\" (+1 lần đúng)";
+            feedbackEl.textContent = "Chính xác \"" + targetLabel + "\"! Nghe được: \"" + heard + "\" (+1 lần đúng)";
           } else {
-            cardEl.classList.add("wrong");
+            containerEl.classList.add("wrong");
             feedbackEl.className = "word-feedback err";
-            feedbackEl.textContent = "Chưa khớp (nghe được: \"" + heard + "\"). Thử lại nhé!";
+            feedbackEl.textContent = "Chưa khớp \"" + targetLabel + "\" (nghe được: \"" + heard + "\"). Thử lại nhé!";
           }
         };
 
         recognition.onerror = function (event) {
           handled = true;
-          cardEl.classList.remove("listening");
-          speakBtnEl.classList.remove("active");
-          speakBtnEl.textContent = "🎤 Nói";
+          resetUI();
+          if (activeResetUI === resetUI) activeResetUI = null;
           feedbackEl.className = "word-feedback err";
           if (event.error === "not-allowed" || event.error === "service-not-allowed") {
             feedbackEl.textContent = "Chưa cấp quyền micro. Hãy cho phép micro trên trình duyệt.";
@@ -782,9 +866,8 @@
 
         recognition.onend = function () {
           if (!handled) {
-            cardEl.classList.remove("listening");
-            speakBtnEl.classList.remove("active");
-            speakBtnEl.textContent = "🎤 Nói";
+            resetUI();
+            if (activeResetUI === resetUI) activeResetUI = null;
           }
           if (activeRecognition === recognition) {
             activeRecognition = null;
@@ -822,6 +905,9 @@
           titleRow.appendChild(ipaSpan);
           titleRow.appendChild(meaningSpan);
 
+          const feedback = document.createElement("div");
+          feedback.className = "word-feedback";
+
           const syllableRow = document.createElement("div");
           syllableRow.className = "syllable-row";
           const chips = [];
@@ -833,10 +919,13 @@
               plus.textContent = "·";
               syllableRow.appendChild(plus);
             }
-            const chip = document.createElement("button");
-            chip.type = "button";
+            const chip = document.createElement("div");
             chip.className = "syllable-chip" + (syl.stress ? " stress" : "");
-            chip.title = "Bấm để nghe âm \"" + syl.text + "\"";
+
+            const playBtn = document.createElement("button");
+            playBtn.type = "button";
+            playBtn.className = "syllable-play";
+            playBtn.title = "Bấm để nghe âm \"" + syl.text + "\"";
 
             const chunkEl = document.createElement("span");
             chunkEl.className = "syllable-chunk";
@@ -850,11 +939,11 @@
             viEl.className = "syllable-vi";
             viEl.textContent = syl.vi;
 
-            chip.appendChild(chunkEl);
-            chip.appendChild(sylIpaEl);
-            chip.appendChild(viEl);
+            playBtn.appendChild(chunkEl);
+            playBtn.appendChild(sylIpaEl);
+            playBtn.appendChild(viEl);
 
-            chip.addEventListener("click", function () {
+            playBtn.addEventListener("click", function () {
               document.querySelectorAll(".syllable-chip.playing").forEach(function (el) {
                 el.classList.remove("playing");
               });
@@ -863,6 +952,39 @@
               setTimeout(function () { chip.classList.remove("playing"); }, 650);
             });
 
+            const sylCountKey = item.word + "::" + index;
+            const micBtn = document.createElement("button");
+            micBtn.type = "button";
+            micBtn.className = "syllable-mic";
+            micBtn.title = "Bấm để tập nói âm \"" + syl.text + "\"";
+
+            function renderMicIdle() {
+              const c = counts[sylCountKey] || 0;
+              micBtn.innerHTML = "<span>🎤</span>" + (c > 0 ? "<span class=\"syllable-mic-count\">" + c + "</span>" : "");
+            }
+            renderMicIdle();
+
+            micBtn.addEventListener("click", function () {
+              startListening({
+                targetLabel: syl.text + " (" + syl.vi + ")",
+                acceptList: syl.accept || [syl.tts, syl.text],
+                countKey: sylCountKey,
+                containerEl: chip,
+                btnEl: micBtn,
+                feedbackEl: feedback,
+                renderBtnIdle: renderMicIdle,
+                renderBtnListening: function () {
+                  micBtn.innerHTML = "<span>...</span>";
+                },
+                onMatched: function () {
+                  renderMicIdle();
+                }
+              });
+            });
+
+            chip.appendChild(playBtn);
+            chip.appendChild(micBtn);
+
             chips.push(chip);
             syllableRow.appendChild(chip);
           });
@@ -870,9 +992,6 @@
           const tipEl = document.createElement("div");
           tipEl.className = "word-tip";
           tipEl.textContent = item.tip;
-
-          const feedback = document.createElement("div");
-          feedback.className = "word-feedback";
 
           info.appendChild(titleRow);
           info.appendChild(syllableRow);
@@ -908,7 +1027,23 @@
           speakBtn.className = "btn-action btn-speak";
           speakBtn.textContent = "🎤 Nói";
           speakBtn.addEventListener("click", function () {
-            startListening(item.word, card, speakBtn, feedback, countBadge);
+            startListening({
+              targetLabel: item.word,
+              acceptList: [item.word],
+              countKey: item.word,
+              containerEl: card,
+              btnEl: speakBtn,
+              feedbackEl: feedback,
+              renderBtnIdle: function () {
+                speakBtn.textContent = "🎤 Nói";
+              },
+              renderBtnListening: function () {
+                speakBtn.textContent = "Đang nghe...";
+              },
+              onMatched: function (newCount) {
+                countBadge.textContent = "Đúng: " + newCount + " lần";
+              }
+            });
           });
 
           actions.appendChild(countBadge);
