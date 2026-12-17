@@ -16,6 +16,188 @@
       --header-bg: #f8fafc;
     }
 
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #0f172a;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --header-bg: #162033;
+      color-scheme: dark;
+    }
+
+    html[data-theme="dark"] h1,
+    html[data-theme="dark"] h2,
+    html[data-theme="dark"] .paragraph-box strong,
+    html[data-theme="dark"] thead th,
+    html[data-theme="dark"] .col-info,
+    html[data-theme="dark"] .word-text,
+    html[data-theme="dark"] .syllable-chunk {
+      color: #f8fafc;
+    }
+
+    html[data-theme="dark"] .paragraph-box,
+    html[data-theme="dark"] .col-answer {
+      color: #e2e8f0;
+    }
+
+    html[data-theme="dark"] .col-question,
+    html[data-theme="dark"] .word-tip {
+      color: #cbd5e1;
+    }
+
+    html[data-theme="dark"] .highlight {
+      color: #93c5fd;
+    }
+
+    html[data-theme="dark"] tbody tr:hover {
+      background: #172136;
+    }
+
+    html[data-theme="dark"] .word-card {
+      background: #111c33;
+      border-color: #24324d;
+    }
+
+    html[data-theme="dark"] .word-card.listening {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: #ef4444;
+    }
+
+    html[data-theme="dark"] .word-card.correct {
+      background: rgba(22, 163, 74, 0.14);
+      border-color: #22c55e;
+    }
+
+    html[data-theme="dark"] .word-card.wrong {
+      background: rgba(217, 119, 6, 0.14);
+      border-color: #f59e0b;
+    }
+
+    html[data-theme="dark"] .syllable-chip {
+      background: #16223b;
+      border-color: #334155;
+    }
+
+    html[data-theme="dark"] .syllable-chip.stress {
+      background: rgba(59, 130, 246, 0.18);
+      border-color: #3b82f6;
+    }
+
+    html[data-theme="dark"] .syllable-chip.stress .syllable-chunk {
+      color: #93c5fd;
+    }
+
+    html[data-theme="dark"] .syllable-chip.playing {
+      background: rgba(59, 130, 246, 0.3);
+      border-color: #60a5fa;
+    }
+
+    html[data-theme="dark"] .syllable-chip.listening {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: #ef4444;
+    }
+
+    html[data-theme="dark"] .syllable-chip.correct {
+      background: rgba(22, 163, 74, 0.2);
+      border-color: #22c55e;
+    }
+
+    html[data-theme="dark"] .syllable-chip.wrong {
+      background: rgba(217, 119, 6, 0.2);
+      border-color: #f59e0b;
+    }
+
+    html[data-theme="dark"] .syllable-mic {
+      background: rgba(15, 23, 42, 0.75);
+      border-left-color: #334155;
+      color: #e2e8f0;
+    }
+
+    html[data-theme="dark"] .syllable-mic:hover {
+      background: rgba(59, 130, 246, 0.25);
+      color: #93c5fd;
+    }
+
+    html[data-theme="dark"] .syllable-mic-count {
+      color: #4ade80;
+    }
+
+    html[data-theme="dark"] .btn-reset,
+    html[data-theme="dark"] .filter-pill,
+    html[data-theme="dark"] .btn-action:not(.btn-speak) {
+      background: #16223b;
+      color: #e2e8f0;
+      border-color: #334155;
+    }
+
+    html[data-theme="dark"] .btn-reset:hover,
+    html[data-theme="dark"] .filter-pill:hover,
+    html[data-theme="dark"] .btn-action:not(.btn-speak):hover {
+      background: #1e2d4a;
+    }
+
+    html[data-theme="dark"] .filter-pill.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+
+    html[data-theme="dark"] .toggle-continuous,
+    html[data-theme="dark"] .count-badge,
+    html[data-theme="dark"] .group-tag.career {
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
+      border-color: rgba(96, 165, 250, 0.35);
+    }
+
+    html[data-theme="dark"] .group-tag {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    html[data-theme="dark"] .group-tag.custom {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    html[data-theme="dark"] .add-word-panel {
+      background: #111c33;
+      border-color: #24324d;
+    }
+
+    html[data-theme="dark"] .add-word-field label {
+      color: #cbd5e1;
+    }
+
+    html[data-theme="dark"] .add-word-field input {
+      background: #0b1120;
+      border-color: #334155;
+      color: #f8fafc;
+    }
+
+    html[data-theme="dark"] .btn-delete-word {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+
+    html[data-theme="dark"] .word-feedback.ok {
+      color: #4ade80;
+    }
+
+    html[data-theme="dark"] .word-feedback.err {
+      color: #fbbf24;
+    }
+
+    html[data-theme="dark"] .word-feedback.info {
+      color: #f87171;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -72,6 +254,30 @@
       color: var(--muted);
       font-size: 14px;
       margin-top: 4px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-theme {
+      background: var(--header-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .btn-theme:hover {
+      opacity: 0.9;
     }
 
     .btn-print {
@@ -210,7 +416,8 @@
         border: none;
         padding: 0;
       }
-      .btn-print {
+      .btn-print,
+      .btn-theme {
         display: none;
       }
       .pronunciation-section {
@@ -697,7 +904,10 @@
         <h1>Experience and Career</h1>
         <p class="subtitle">Personal profile, interview questions, and answers</p>
       </div>
-      <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
+      <div class="top-actions">
+        <button class="btn-theme" id="themeToggleBtn" type="button">🌙 Dark mode</button>
+        <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
+      </div>
     </div>
 
     <div class="section">
@@ -1600,7 +1810,40 @@
               stopListening();
               customWords = customWords.filter(function (w) { return w.word !== item.word; });
               saveCustomWords(customWords);
-              renderWords();
+              const THEME_KEY = "experience_career_theme";
+      const themeToggleBtnEl = document.getElementById("themeToggleBtn");
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+          themeToggleBtnEl.textContent = "☀️ Light mode";
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+          themeToggleBtnEl.textContent = "🌙 Dark mode";
+        }
+      }
+
+      (function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(THEME_KEY);
+        } catch (e) {}
+        if (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          saved = "dark";
+        }
+        applyTheme(saved === "dark" ? "dark" : "light");
+      })();
+
+      themeToggleBtnEl.addEventListener("click", function () {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        const next = isDark ? "light" : "dark";
+        applyTheme(next);
+        try {
+          localStorage.setItem(THEME_KEY, next);
+        } catch (e) {}
+      });
+
+      renderWords();
             });
             actions.appendChild(delBtn);
           }
@@ -1663,7 +1906,40 @@
         addWordPanelEl.reset();
         addWordMsgEl.textContent = "";
         addWordPanelEl.hidden = true;
-        renderWords();
+        const THEME_KEY = "experience_career_theme";
+      const themeToggleBtnEl = document.getElementById("themeToggleBtn");
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+          themeToggleBtnEl.textContent = "☀️ Light mode";
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+          themeToggleBtnEl.textContent = "🌙 Dark mode";
+        }
+      }
+
+      (function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(THEME_KEY);
+        } catch (e) {}
+        if (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          saved = "dark";
+        }
+        applyTheme(saved === "dark" ? "dark" : "light");
+      })();
+
+      themeToggleBtnEl.addEventListener("click", function () {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        const next = isDark ? "light" : "dark";
+        applyTheme(next);
+        try {
+          localStorage.setItem(THEME_KEY, next);
+        } catch (e) {}
+      });
+
+      renderWords();
       });
 
       document.getElementById("filterBar").addEventListener("click", function (e) {
@@ -1674,14 +1950,113 @@
         document.querySelectorAll("#filterBar .filter-pill").forEach(function (btn) {
           btn.classList.toggle("active", btn === pill);
         });
-        renderWords();
+        const THEME_KEY = "experience_career_theme";
+      const themeToggleBtnEl = document.getElementById("themeToggleBtn");
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+          themeToggleBtnEl.textContent = "☀️ Light mode";
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+          themeToggleBtnEl.textContent = "🌙 Dark mode";
+        }
+      }
+
+      (function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(THEME_KEY);
+        } catch (e) {}
+        if (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          saved = "dark";
+        }
+        applyTheme(saved === "dark" ? "dark" : "light");
+      })();
+
+      themeToggleBtnEl.addEventListener("click", function () {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        const next = isDark ? "light" : "dark";
+        applyTheme(next);
+        try {
+          localStorage.setItem(THEME_KEY, next);
+        } catch (e) {}
+      });
+
+      renderWords();
       });
 
       document.getElementById("resetCountsBtn").addEventListener("click", function () {
         stopListening();
         counts = {};
         saveCounts(counts);
-        renderWords();
+        const THEME_KEY = "experience_career_theme";
+      const themeToggleBtnEl = document.getElementById("themeToggleBtn");
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+          themeToggleBtnEl.textContent = "☀️ Light mode";
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+          themeToggleBtnEl.textContent = "🌙 Dark mode";
+        }
+      }
+
+      (function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(THEME_KEY);
+        } catch (e) {}
+        if (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          saved = "dark";
+        }
+        applyTheme(saved === "dark" ? "dark" : "light");
+      })();
+
+      themeToggleBtnEl.addEventListener("click", function () {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        const next = isDark ? "light" : "dark";
+        applyTheme(next);
+        try {
+          localStorage.setItem(THEME_KEY, next);
+        } catch (e) {}
+      });
+
+      renderWords();
+      });
+
+      const THEME_KEY = "experience_career_theme";
+      const themeToggleBtnEl = document.getElementById("themeToggleBtn");
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+          themeToggleBtnEl.textContent = "☀️ Light mode";
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+          themeToggleBtnEl.textContent = "🌙 Dark mode";
+        }
+      }
+
+      (function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(THEME_KEY);
+        } catch (e) {}
+        if (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          saved = "dark";
+        }
+        applyTheme(saved === "dark" ? "dark" : "light");
+      })();
+
+      themeToggleBtnEl.addEventListener("click", function () {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        const next = isDark ? "light" : "dark";
+        applyTheme(next);
+        try {
+          localStorage.setItem(THEME_KEY, next);
+        } catch (e) {}
       });
 
       renderWords();
