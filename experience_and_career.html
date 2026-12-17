@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experience and Career — Questions &amp; Answers</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --header-bg: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 32px 16px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 14px;
+      box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+      padding: 36px 40px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .btn-print {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .btn-print:hover {
+      background: #1d4ed8;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section {
+      margin-bottom: 32px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .paragraph-box {
+      background: var(--header-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 20px 24px;
+      font-size: 15.5px;
+      color: #1e293b;
+    }
+
+    .paragraph-box strong {
+      color: #0f172a;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 15px;
+    }
+
+    thead th {
+      background: var(--header-bg);
+      color: #0f172a;
+      font-weight: 700;
+      padding: 14px 16px;
+      border-bottom: 2px solid var(--border);
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tbody td {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #fafcff;
+    }
+
+    .col-info {
+      width: 19%;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .col-question {
+      width: 33%;
+      color: #334155;
+    }
+
+    .col-answer {
+      width: 48%;
+      color: #1e293b;
+    }
+
+    .highlight {
+      font-weight: 600;
+      color: #1d4ed8;
+    }
+
+    .note {
+      margin-top: 12px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        padding: 24px 18px;
+      }
+      .top-bar {
+        flex-direction: column;
+      }
+      h1 {
+        font-size: 22px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .container {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+      }
+      .btn-print {
+        display: none;
+      }
+      .pronunciation-section {
+        display: none;
+      }
+    }
+
+    .pronunciation-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .pronunciation-header h2 {
+      margin-bottom: 0;
+    }
+
+    .btn-reset {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-reset:hover {
+      background: #e2e8f0;
+    }
+
+    .word-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .word-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .word-card.listening {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .word-card.correct {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+
+    .word-card.wrong {
+      border-color: #d97706;
+      background: #fffbeb;
+    }
+
+    .word-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .word-title-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .word-text {
+      font-size: 19px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .word-ipa {
+      font-size: 14px;
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .word-meaning {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .word-feedback {
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      min-height: 18px;
+    }
+
+    .word-feedback.ok {
+      color: #15803d;
+    }
+
+    .word-feedback.err {
+      color: #b45309;
+    }
+
+    .word-feedback.info {
+      color: #dc2626;
+    }
+
+    .word-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .count-badge {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .btn-action {
+      border: 1px solid var(--border);
+      background: var(--header-bg);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-action:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-speak {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .btn-speak:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-speak.active {
+      background: #dc2626;
+      border-color: #dc2626;
+    }
+
+    @media (max-width: 700px) {
+      .word-card {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .word-actions {
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <div>
+        <span class="badge">BTVN • English Speaking &amp; Writing</span>
+        <h1>Experience and Career</h1>
+        <p class="subtitle">Personal profile, interview questions, and answers</p>
+      </div>
+      <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <div class="section">
+      <h2>1. Questions &amp; Answers</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-info">Info</th>
+              <th class="col-question">Questions</th>
+              <th class="col-answer">Answers</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-info">Education</td>
+              <td class="col-question">When did you enter and graduate from college?</td>
+              <td class="col-answer">
+                I entered <span class="highlight">Ly Tu Trong College</span> in <span class="highlight">2018</span> and graduated from college in <span class="highlight">2021</span>.
+              </td>
+            </tr>
+            <tr>
+              <td class="col-info">First job</td>
+              <td class="col-question">What was your first job?</td>
+              <td class="col-answer">
+                I got my first job as <span class="highlight">an intern</span> at <span class="highlight">a Vietnamese company</span>.
+              </td>
+            </tr>
+            <tr>
+              <td class="col-info">Responsibilities</td>
+              <td class="col-question">What were your responsibilities in that job?</td>
+              <td class="col-answer">
+                I was responsible for <span class="highlight">applying technology to e-commerce</span>. I was also in charge of <span class="highlight">fixing software bugs</span>.
+              </td>
+            </tr>
+            <tr>
+              <td class="col-info">Promotion</td>
+              <td class="col-question">Have you ever been promoted?</td>
+              <td class="col-answer">
+                After working there for <span class="highlight">three months</span>, I got promoted to <span class="highlight">a full-time position</span> because of my <span class="highlight">good performance</span>.
+              </td>
+            </tr>
+            <tr>
+              <td class="col-info">Your experience so far</td>
+              <td class="col-question">What experience have you gained so far, and how long have you worked in your field?</td>
+              <td class="col-answer">
+                I have gained valuable experience in <span class="highlight">working at different companies, from small to big ones</span>. I have worked in the field of <span class="highlight">Software Engineering</span> for <span class="highlight">6 years</span>.
+              </td>
+            </tr>
+            <tr>
+              <td class="col-info">Future</td>
+              <td class="col-question">What is your goal for the future?</td>
+              <td class="col-answer">
+                My goal is to become <span class="highlight">an expert in Software Engineering</span>.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>2. Full Paragraph</h2>
+      <div class="paragraph-box">
+        I graduated from high school in <strong>2018</strong> and entered <strong>Ly Tu Trong College</strong> in the same year. After three years, I graduated from college in <strong>2021</strong>. After graduation, I got my first job as <strong>an intern</strong> at <strong>a Vietnamese company</strong>. In this position, I was responsible for <strong>applying technology to e-commerce</strong>. I was also in charge of <strong>fixing software bugs</strong>. After working there for <strong>three months</strong>, I got promoted to <strong>a full-time position</strong> because of my <strong>good performance</strong>. So far, I have gained valuable experience in <strong>working at different companies, from small to big ones</strong>, and I have worked in the field of <strong>Software Engineering</strong> for <strong>6 years</strong>. In the future, my goal is to become <strong>an expert in Software Engineering</strong>.
+      </div>
+    </div>
+
+    <div class="section pronunciation-section">
+      <div class="pronunciation-header">
+        <h2>3. Pronunciation Practice (Luyện phát âm)</h2>
+        <button class="btn-reset" id="resetCountsBtn" type="button">Reset số lần đúng</button>
+      </div>
+      <div class="word-list" id="wordList"></div>
+      <p class="note" id="speechSupportNote">
+        * Bấm <strong>Nghe</strong> để nghe phát âm mẫu (en-US), sau đó bấm <strong>Nói</strong> và đọc to từ đó. Nếu nói đúng, hệ thống tự động cộng <strong>+1 lần đúng</strong> vào <code>localStorage</code>.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "experience_career_pronunciation_counts";
+      const WORDS = [
+        { word: "graduated", ipa: "/ˈɡrædʒ.u.eɪ.tɪd/", meaning: "đã tốt nghiệp" },
+        { word: "expert", ipa: "/ˈek.spɜːrt/", meaning: "chuyên gia" },
+        { word: "issues", ipa: "/ˈɪʃ.uːz/", meaning: "các vấn đề" },
+        { word: "responsible", ipa: "/rɪˈspɒn.sə.bəl/", meaning: "chịu trách nhiệm" },
+        { word: "responsibility", ipa: "/rɪˌspɒn.səˈbɪl.ə.ti/", meaning: "trách nhiệm" }
+      ];
+
+      function loadCounts() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveCounts(counts) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(counts));
+        } catch (e) {
+          console.error("Cannot save to localStorage:", e);
+        }
+      }
+
+      let counts = loadCounts();
+      const wordListEl = document.getElementById("wordList");
+      const supportNoteEl = document.getElementById("speechSupportNote");
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      if (!SpeechRecognition) {
+        supportNoteEl.innerHTML =
+          "⚠️ Trình duyệt hiện tại chưa hỗ trợ nhận diện giọng nói (Web Speech API). Hãy mở bằng <strong>Google Chrome</strong> hoặc <strong>Microsoft Edge</strong> để luyện nói.";
+      }
+
+      function normalize(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z\s]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function speakSample(word) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(word);
+        utter.lang = "en-US";
+        utter.rate = 0.85;
+        window.speechSynthesis.speak(utter);
+      }
+
+      let activeRecognition = null;
+
+      function startListening(word, cardEl, speakBtnEl, feedbackEl, countEl) {
+        if (!SpeechRecognition) {
+          feedbackEl.className = "word-feedback err";
+          feedbackEl.textContent = "Trình duyệt này không hỗ trợ micro nhận diện giọng nói.";
+          return;
+        }
+
+        if (activeRecognition) {
+          try { activeRecognition.abort(); } catch (e) {}
+          activeRecognition = null;
+        }
+
+        const recognition = new SpeechRecognition();
+        recognition.lang = "en-US";
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 5;
+        activeRecognition = recognition;
+
+        cardEl.classList.remove("correct", "wrong");
+        cardEl.classList.add("listening");
+        speakBtnEl.classList.add("active");
+        speakBtnEl.textContent = "Đang nghe...";
+        feedbackEl.className = "word-feedback info";
+        feedbackEl.textContent = "Hãy đọc từ \"" + word + "\" vào micro...";
+
+        let handled = false;
+
+        recognition.onresult = function (event) {
+          handled = true;
+          const results = event.results[0];
+          const transcripts = [];
+          for (let i = 0; i < results.length; i++) {
+            transcripts.push(normalize(results[i].transcript));
+          }
+
+          const target = normalize(word);
+          const isMatch = transcripts.some(function (t) {
+            return t === target || t.split(" ").includes(target);
+          });
+
+          cardEl.classList.remove("listening");
+          speakBtnEl.classList.remove("active");
+          speakBtnEl.textContent = "🎤 Nói";
+
+          const heard = results[0] ? results[0].transcript.trim() : "";
+
+          if (isMatch) {
+            counts[word] = (counts[word] || 0) + 1;
+            saveCounts(counts);
+            countEl.textContent = "Đúng: " + counts[word] + " lần";
+            cardEl.classList.add("correct");
+            feedbackEl.className = "word-feedback ok";
+            feedbackEl.textContent = "Chính xác! Nghe được: \"" + heard + "\" (+1 lần đúng)";
+          } else {
+            cardEl.classList.add("wrong");
+            feedbackEl.className = "word-feedback err";
+            feedbackEl.textContent = "Chưa khớp (nghe được: \"" + heard + "\"). Thử lại nhé!";
+          }
+        };
+
+        recognition.onerror = function (event) {
+          handled = true;
+          cardEl.classList.remove("listening");
+          speakBtnEl.classList.remove("active");
+          speakBtnEl.textContent = "🎤 Nói";
+          feedbackEl.className = "word-feedback err";
+          if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+            feedbackEl.textContent = "Chưa cấp quyền micro. Hãy cho phép micro trên trình duyệt.";
+          } else if (event.error === "no-speech") {
+            feedbackEl.textContent = "Không nghe thấy giọng nói. Hãy thử lại.";
+          } else {
+            feedbackEl.textContent = "Lỗi nhận diện: " + event.error;
+          }
+        };
+
+        recognition.onend = function () {
+          if (!handled) {
+            cardEl.classList.remove("listening");
+            speakBtnEl.classList.remove("active");
+            speakBtnEl.textContent = "🎤 Nói";
+          }
+          if (activeRecognition === recognition) {
+            activeRecognition = null;
+          }
+        };
+
+        recognition.start();
+      }
+
+      function renderWords() {
+        wordListEl.innerHTML = "";
+        WORDS.forEach(function (item) {
+          const card = document.createElement("div");
+          card.className = "word-card";
+
+          const info = document.createElement("div");
+          info.className = "word-info";
+
+          const titleRow = document.createElement("div");
+          titleRow.className = "word-title-row";
+
+          const wordSpan = document.createElement("span");
+          wordSpan.className = "word-text";
+          wordSpan.textContent = item.word;
+
+          const ipaSpan = document.createElement("span");
+          ipaSpan.className = "word-ipa";
+          ipaSpan.textContent = item.ipa;
+
+          const meaningSpan = document.createElement("span");
+          meaningSpan.className = "word-meaning";
+          meaningSpan.textContent = "• " + item.meaning;
+
+          titleRow.appendChild(wordSpan);
+          titleRow.appendChild(ipaSpan);
+          titleRow.appendChild(meaningSpan);
+
+          const feedback = document.createElement("div");
+          feedback.className = "word-feedback";
+
+          info.appendChild(titleRow);
+          info.appendChild(feedback);
+
+          const actions = document.createElement("div");
+          actions.className = "word-actions";
+
+          const countBadge = document.createElement("span");
+          countBadge.className = "count-badge";
+          countBadge.textContent = "Đúng: " + (counts[item.word] || 0) + " lần";
+
+          const listenBtn = document.createElement("button");
+          listenBtn.type = "button";
+          listenBtn.className = "btn-action";
+          listenBtn.textContent = "🔊 Nghe";
+          listenBtn.addEventListener("click", function () {
+            speakSample(item.word);
+          });
+
+          const speakBtn = document.createElement("button");
+          speakBtn.type = "button";
+          speakBtn.className = "btn-action btn-speak";
+          speakBtn.textContent = "🎤 Nói";
+          speakBtn.addEventListener("click", function () {
+            startListening(item.word, card, speakBtn, feedback, countBadge);
+          });
+
+          actions.appendChild(countBadge);
+          actions.appendChild(listenBtn);
+          actions.appendChild(speakBtn);
+
+          card.appendChild(info);
+          card.appendChild(actions);
+          wordListEl.appendChild(card);
+        });
+      }
+
+      document.getElementById("resetCountsBtn").addEventListener("click", function () {
+        counts = {};
+        saveCounts(counts);
+        renderWords();
+      });
+
+      renderWords();
+    })();
+  </script>
+</body>
+</html>
