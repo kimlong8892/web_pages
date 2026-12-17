@@ -320,6 +320,97 @@
       border-color: #bfdbfe;
     }
 
+    .group-tag.custom {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
+    }
+
+    .btn-add-word {
+      background: #0f766e;
+      color: #ffffff;
+      border: 1px solid #0f766e;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-add-word:hover {
+      background: #115e59;
+    }
+
+    .add-word-panel {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .add-word-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .add-word-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .add-word-field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .add-word-field input {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .add-word-field input:focus {
+      outline: 2px solid #93c5fd;
+      border-color: var(--accent);
+    }
+
+    .add-word-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .add-word-msg {
+      font-size: 13px;
+      color: #dc2626;
+      font-weight: 500;
+    }
+
+    .btn-delete-word {
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-delete-word:hover {
+      background: #fee2e2;
+    }
+
     .word-list {
       display: grid;
       gap: 12px;
@@ -679,6 +770,7 @@
       <div class="pronunciation-header">
         <h2>3. Pronunciation Practice (Luyện phát âm)</h2>
         <div class="header-controls">
+          <button class="btn-add-word" id="toggleAddWordBtn" type="button">+ Thêm từ mới</button>
           <label class="toggle-continuous" title="Tự động nghe tiếp sau mỗi lần đọc (dù đúng hay sai), bấm lại nút đang nghe để dừng">
             <input type="checkbox" id="continuousModeToggle" checked />
             🔁 Nói liên tục
@@ -686,10 +778,40 @@
           <button class="btn-reset" id="resetCountsBtn" type="button">Reset số lần đúng</button>
         </div>
       </div>
+      <form class="add-word-panel" id="addWordPanel" hidden>
+        <div class="add-word-grid">
+          <div class="add-word-field">
+            <label for="newWordInput">Từ tiếng Anh *</label>
+            <input id="newWordInput" type="text" placeholder="VD: algorithm" required />
+          </div>
+          <div class="add-word-field">
+            <label for="newIpaInput">IPA (tuỳ chọn)</label>
+            <input id="newIpaInput" type="text" placeholder="VD: /ˈæl.ɡə.rɪ.ðəm/" />
+          </div>
+          <div class="add-word-field">
+            <label for="newMeaningInput">Nghĩa tiếng Việt (tuỳ chọn)</label>
+            <input id="newMeaningInput" type="text" placeholder="VD: thuật toán" />
+          </div>
+          <div class="add-word-field">
+            <label for="newSyllablesInput">Tách âm (tuỳ chọn, ngăn cách bằng - hoặc ·)</label>
+            <input id="newSyllablesInput" type="text" placeholder="VD: al-go-ri-thm (để trống tự tách)" />
+          </div>
+          <div class="add-word-field">
+            <label for="newTipInput">Mẹo đọc (tuỳ chọn)</label>
+            <input id="newTipInput" type="text" placeholder="VD: Nhấn âm 1 'al'" />
+          </div>
+        </div>
+        <div class="add-word-actions">
+          <button class="btn-action btn-speak" type="submit">💾 Lưu từ mới</button>
+          <button class="btn-action" id="cancelAddWordBtn" type="button">Đóng</button>
+          <span class="add-word-msg" id="addWordMsg"></span>
+        </div>
+      </form>
       <div class="filter-bar" id="filterBar">
         <button type="button" class="filter-pill active" data-filter="all">Tất cả (20)</button>
         <button type="button" class="filter-pill" data-filter="career">Experience &amp; Career (5)</button>
         <button type="button" class="filter-pill" data-filter="report">Hay sai trong video (15)</button>
+        <button type="button" class="filter-pill" data-filter="custom">Từ tự thêm (0)</button>
       </div>
       <div class="word-list" id="wordList"></div>
       <p class="note" id="speechSupportNote">
@@ -701,6 +823,7 @@
   <script>
     (function () {
       const STORAGE_KEY = "experience_career_pronunciation_counts";
+      const CUSTOM_WORDS_KEY = "experience_career_custom_words";
       const WORDS = [
         {
           word: "graduated",
@@ -965,6 +1088,67 @@
       }
 
       let counts = loadCounts();
+
+      function loadCustomWords() {
+        try {
+          const raw = localStorage.getItem(CUSTOM_WORDS_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveCustomWords(list) {
+        try {
+          localStorage.setItem(CUSTOM_WORDS_KEY, JSON.stringify(list));
+        } catch (e) {
+          console.error("Cannot save custom words:", e);
+        }
+      }
+
+      function autoSplitSyllables(word) {
+        const clean = word.toLowerCase().replace(/[^a-z]/g, "");
+        if (!clean) return [word];
+        const parts = clean.match(/[^aeiouy]*[aeiouy]+(?:[^aeiouy](?=[^aeiouy]|$))*/gi);
+        return parts && parts.length > 0 ? parts : [clean];
+      }
+
+      function buildSyllables(rawInput, word) {
+        const chunks = rawInput && rawInput.trim()
+          ? rawInput.split(/[-·,|/]+/).map(function (s) { return s.trim(); }).filter(Boolean)
+          : autoSplitSyllables(word);
+        return chunks.map(function (chunk, idx) {
+          return {
+            text: chunk,
+            ipa: "",
+            vi: "",
+            tts: chunk,
+            stress: idx === 0 && chunks.length > 1,
+            accept: [chunk, word]
+          };
+        });
+      }
+
+      let customWords = loadCustomWords();
+
+      function getAllWords() {
+        return WORDS.concat(customWords);
+      }
+
+      function updateFilterCounts() {
+        const all = getAllWords();
+        const careerCount = all.filter(function (w) { return w.group === "career"; }).length;
+        const reportCount = all.filter(function (w) { return w.group === "report"; }).length;
+        const customCount = all.filter(function (w) { return w.group === "custom"; }).length;
+        const allBtn = document.querySelector('#filterBar [data-filter="all"]');
+        const careerBtn = document.querySelector('#filterBar [data-filter="career"]');
+        const reportBtn = document.querySelector('#filterBar [data-filter="report"]');
+        const customBtn = document.querySelector('#filterBar [data-filter="custom"]');
+        if (allBtn) allBtn.textContent = "Tất cả (" + all.length + ")";
+        if (careerBtn) careerBtn.textContent = "Experience & Career (" + careerCount + ")";
+        if (reportBtn) reportBtn.textContent = "Hay sai trong video (" + reportCount + ")";
+        if (customBtn) customBtn.textContent = "Từ tự thêm (" + customCount + ")";
+      }
       const wordListEl = document.getElementById("wordList");
       const supportNoteEl = document.getElementById("speechSupportNote");
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -1197,10 +1381,21 @@
       let currentFilter = "all";
 
       function renderWords() {
+        updateFilterCounts();
         wordListEl.innerHTML = "";
-        WORDS.filter(function (item) {
+        const filtered = getAllWords().filter(function (item) {
           return currentFilter === "all" || item.group === currentFilter;
-        }).forEach(function (item) {
+        });
+
+        if (filtered.length === 0) {
+          const emptyEl = document.createElement("p");
+          emptyEl.className = "note";
+          emptyEl.textContent = "Chưa có từ nào trong mục này. Bấm \"+ Thêm từ mới\" ở góc trên để thêm.";
+          wordListEl.appendChild(emptyEl);
+          return;
+        }
+
+        filtered.forEach(function (item) {
           const card = document.createElement("div");
           card.className = "word-card";
 
@@ -1214,23 +1409,30 @@
           wordSpan.className = "word-text";
           wordSpan.textContent = item.word;
 
-          const ipaSpan = document.createElement("span");
-          ipaSpan.className = "word-ipa";
-          ipaSpan.textContent = item.ipa;
+          titleRow.appendChild(wordSpan);
 
-          const meaningSpan = document.createElement("span");
-          meaningSpan.className = "word-meaning";
-          meaningSpan.textContent = "• " + item.meaning;
+          if (item.ipa) {
+            const ipaSpan = document.createElement("span");
+            ipaSpan.className = "word-ipa";
+            ipaSpan.textContent = item.ipa;
+            titleRow.appendChild(ipaSpan);
+          }
+
+          if (item.meaning) {
+            const meaningSpan = document.createElement("span");
+            meaningSpan.className = "word-meaning";
+            meaningSpan.textContent = "• " + item.meaning;
+            titleRow.appendChild(meaningSpan);
+          }
 
           const groupTag = document.createElement("span");
-          groupTag.className = "group-tag" + (item.group === "career" ? " career" : "");
+          groupTag.className = "group-tag" + (item.group === "career" ? " career" : item.group === "custom" ? " custom" : "");
           groupTag.textContent = item.group === "career"
             ? "Career"
-            : ("Hay sai (" + item.reportCount + " lần)");
+            : item.group === "custom"
+              ? "Tự thêm"
+              : ("Hay sai (" + item.reportCount + " lần)");
 
-          titleRow.appendChild(wordSpan);
-          titleRow.appendChild(ipaSpan);
-          titleRow.appendChild(meaningSpan);
           titleRow.appendChild(groupTag);
 
           const feedback = document.createElement("div");
@@ -1259,17 +1461,21 @@
             chunkEl.className = "syllable-chunk";
             chunkEl.textContent = syl.text;
 
-            const sylIpaEl = document.createElement("span");
-            sylIpaEl.className = "syllable-ipa";
-            sylIpaEl.textContent = syl.ipa;
-
-            const viEl = document.createElement("span");
-            viEl.className = "syllable-vi";
-            viEl.textContent = syl.vi;
-
             playBtn.appendChild(chunkEl);
-            playBtn.appendChild(sylIpaEl);
-            playBtn.appendChild(viEl);
+
+            if (syl.ipa) {
+              const sylIpaEl = document.createElement("span");
+              sylIpaEl.className = "syllable-ipa";
+              sylIpaEl.textContent = syl.ipa;
+              playBtn.appendChild(sylIpaEl);
+            }
+
+            if (syl.vi) {
+              const viEl = document.createElement("span");
+              viEl.className = "syllable-vi";
+              viEl.textContent = syl.vi;
+              playBtn.appendChild(viEl);
+            }
 
             playBtn.addEventListener("click", function () {
               document.querySelectorAll(".syllable-chip.playing").forEach(function (el) {
@@ -1317,14 +1523,19 @@
             syllableRow.appendChild(chip);
           });
 
-          const tipEl = document.createElement("div");
-          tipEl.className = "word-tip";
-          tipEl.textContent = item.tip;
-
-          info.appendChild(titleRow);
-          info.appendChild(syllableRow);
-          info.appendChild(tipEl);
-          info.appendChild(feedback);
+          if (item.tip) {
+            const tipEl = document.createElement("div");
+            tipEl.className = "word-tip";
+            tipEl.textContent = item.tip;
+            info.appendChild(titleRow);
+            info.appendChild(syllableRow);
+            info.appendChild(tipEl);
+            info.appendChild(feedback);
+          } else {
+            info.appendChild(titleRow);
+            info.appendChild(syllableRow);
+            info.appendChild(feedback);
+          }
 
           const actions = document.createElement("div");
           actions.className = "word-actions";
@@ -1379,11 +1590,81 @@
           actions.appendChild(listenBtn);
           actions.appendChild(speakBtn);
 
+          if (item.group === "custom") {
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "btn-delete-word";
+            delBtn.textContent = "🗑";
+            delBtn.title = "Xoá từ tự thêm này";
+            delBtn.addEventListener("click", function () {
+              stopListening();
+              customWords = customWords.filter(function (w) { return w.word !== item.word; });
+              saveCustomWords(customWords);
+              renderWords();
+            });
+            actions.appendChild(delBtn);
+          }
+
           card.appendChild(info);
           card.appendChild(actions);
           wordListEl.appendChild(card);
         });
       }
+
+      const addWordPanelEl = document.getElementById("addWordPanel");
+      const toggleAddWordBtnEl = document.getElementById("toggleAddWordBtn");
+      const cancelAddWordBtnEl = document.getElementById("cancelAddWordBtn");
+      const addWordMsgEl = document.getElementById("addWordMsg");
+      const newWordInputEl = document.getElementById("newWordInput");
+      const newIpaInputEl = document.getElementById("newIpaInput");
+      const newMeaningInputEl = document.getElementById("newMeaningInput");
+      const newSyllablesInputEl = document.getElementById("newSyllablesInput");
+      const newTipInputEl = document.getElementById("newTipInput");
+
+      toggleAddWordBtnEl.addEventListener("click", function () {
+        addWordPanelEl.hidden = !addWordPanelEl.hidden;
+        addWordMsgEl.textContent = "";
+        if (!addWordPanelEl.hidden) {
+          newWordInputEl.focus();
+        }
+      });
+
+      cancelAddWordBtnEl.addEventListener("click", function () {
+        addWordPanelEl.hidden = true;
+        addWordMsgEl.textContent = "";
+      });
+
+      addWordPanelEl.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const rawWord = newWordInputEl.value.trim();
+        if (!rawWord) {
+          addWordMsgEl.textContent = "Vui lòng nhập từ tiếng Anh.";
+          return;
+        }
+        const exists = getAllWords().some(function (w) {
+          return w.word.toLowerCase() === rawWord.toLowerCase();
+        });
+        if (exists) {
+          addWordMsgEl.textContent = "Từ \"" + rawWord + "\" đã có trong danh sách rồi.";
+          return;
+        }
+
+        const newItem = {
+          word: rawWord,
+          group: "custom",
+          ipa: newIpaInputEl.value.trim(),
+          meaning: newMeaningInputEl.value.trim(),
+          tip: newTipInputEl.value.trim(),
+          syllables: buildSyllables(newSyllablesInputEl.value, rawWord)
+        };
+
+        customWords.unshift(newItem);
+        saveCustomWords(customWords);
+        addWordPanelEl.reset();
+        addWordMsgEl.textContent = "";
+        addWordPanelEl.hidden = true;
+        renderWords();
+      });
 
       document.getElementById("filterBar").addEventListener("click", function (e) {
         const pill = e.target.closest(".filter-pill");
