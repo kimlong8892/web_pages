@@ -846,7 +846,7 @@
           tip: "Mẹo: /θ/ đặt đầu lưỡi giữa hai răng thổi hơi, kết thúc bằng /ŋk/.",
           syllables: [
             { text: "th-", ipa: "/θ/", vi: "thờ (lưỡi giữa răng)", tts: "th", accept: ["th", "the", "thank"] },
-            { text: "-ank", ipa: "/æŋk/", vi: "ăng-k", tts: "ank", stress: true, accept: ["ank", "ink", "hank", "tank", "thank"] }
+            { text: "-ank", ipa: "/æŋk/", vi: "ăng-k", tts: "ank", stress: true, accept: ["ank", "hank", "tank", "thank"] }
           ]
         },
         {
@@ -906,7 +906,7 @@
           tip: "Mẹo: Xì /st/ + kéo dài /iː/ (phân biệt với 'step' ngắn) + bật /p/.",
           syllables: [
             { text: "st-", ipa: "/st/", vi: "xì s-t", tts: "st", accept: ["st", "stay", "steep"] },
-            { text: "-eep", ipa: "/iːp/", vi: "íp (dài)", tts: "eep", stress: true, accept: ["eep", "eat", "it", "keep", "steep"] }
+            { text: "-eep", ipa: "/iːp/", vi: "íp (dài)", tts: "eep", stress: true, accept: ["eep", "keep", "steep"] }
           ]
         },
         {
@@ -1102,7 +1102,7 @@
           const recognition = new SpeechRecognition();
           recognition.lang = "en-US";
           recognition.interimResults = false;
-          recognition.maxAlternatives = 5;
+          recognition.maxAlternatives = 1;
           activeRecognition = recognition;
 
           containerEl.classList.add("listening");
@@ -1115,19 +1115,13 @@
           recognition.onresult = function (event) {
             if (sessionId !== activeSessionId) return;
             const results = event.results[0];
-            const transcripts = [];
-            for (let i = 0; i < results.length; i++) {
-              transcripts.push(normalize(results[i].transcript));
-            }
-
-            const isMatch = transcripts.some(function (t) {
-              const tokens = t.split(" ");
-              return acceptList.some(function (acc) {
-                return t === acc || tokens.includes(acc);
-              });
-            });
-
             const heard = results[0] ? results[0].transcript.trim() : "";
+            const topTranscript = normalize(heard);
+            const tokens = topTranscript ? topTranscript.split(" ") : [];
+
+            const isMatch = acceptList.some(function (acc) {
+              return topTranscript === acc || tokens.includes(acc);
+            });
             containerEl.classList.remove("correct", "wrong");
 
             if (isMatch) {
