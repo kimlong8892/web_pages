@@ -277,6 +277,51 @@
       cursor: pointer;
     }
 
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .filter-pill {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill:hover {
+      background: #e2e8f0;
+    }
+
+    .filter-pill.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .group-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .group-tag.career {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+
     .word-list {
       display: grid;
       gap: 12px;
@@ -643,6 +688,11 @@
           <button class="btn-reset" id="resetCountsBtn" type="button">Reset số lần đúng</button>
         </div>
       </div>
+      <div class="filter-bar" id="filterBar">
+        <button type="button" class="filter-pill active" data-filter="all">Tất cả (20)</button>
+        <button type="button" class="filter-pill" data-filter="career">Experience &amp; Career (5)</button>
+        <button type="button" class="filter-pill" data-filter="report">Hay sai trong video (15)</button>
+      </div>
       <div class="word-list" id="wordList"></div>
       <p class="note" id="speechSupportNote">
         * Bấm vào <strong>từng thẻ âm</strong> để nghe riêng âm đó, bấm <strong>🎤</strong> ngay trên thẻ âm để <strong>tập nói từng âm</strong>, bấm <strong>🧩 Từng âm</strong> để nghe ghép nối, hoặc bấm <strong>🔊 Nghe</strong> / <strong>🎤 Nói</strong> để luyện cả từ (lưu số lần đúng vào <code>localStorage</code>).
@@ -656,6 +706,7 @@
       const WORDS = [
         {
           word: "graduated",
+          group: "career",
           ipa: "/ˈɡrædʒ.u.eɪ.tɪd/",
           meaning: "đã tốt nghiệp",
           tip: "Mẹo: Nhấn âm 1 (grăj), nối nhẹ u + ây + tịt.",
@@ -668,6 +719,7 @@
         },
         {
           word: "expert",
+          group: "career",
           ipa: "/ˈek.spɜːrt/",
           meaning: "chuyên gia",
           tip: "Mẹo: Tách rõ 'ek' (có âm k) + 'spơrt' (s + p + cong lưỡi r + t).",
@@ -678,6 +730,7 @@
         },
         {
           word: "issues",
+          group: "career",
           ipa: "/ˈɪʃ.uːz/",
           meaning: "các vấn đề",
           tip: "Mẹo: Chu môi đọc 'ít-sh' rồi nối 'u-z' (rung âm z cuối).",
@@ -688,6 +741,7 @@
         },
         {
           word: "responsible",
+          group: "career",
           ipa: "/rɪˈspɒn.sə.bəl/",
           meaning: "chịu trách nhiệm",
           tip: "Mẹo: Nhấn mạnh âm 2 'spón', các âm sau đọc nhẹ và lướt.",
@@ -700,6 +754,7 @@
         },
         {
           word: "responsibility",
+          group: "career",
           ipa: "/rɪˌspɒn.səˈbɪl.ə.ti/",
           meaning: "trách nhiệm",
           tip: "Mẹo: Nhấn phụ ở 'spòn', nhấn chính ở 'bíl'.",
@@ -710,6 +765,186 @@
             { text: "bi", ipa: "/ˈbɪl/", vi: "bíl", tts: "bill", stress: true, accept: ["bill", "bi", "build", "be", "bell"] },
             { text: "li", ipa: "/ə/", vi: "ờ", tts: "uh", accept: ["uh", "a", "li", "lee", "la"] },
             { text: "ty", ipa: "/ti/", vi: "ti", tts: "tee", accept: ["tee", "tea", "t", "ti", "ty"] }
+          ]
+        },
+        {
+          word: "english",
+          group: "report",
+          reportCount: 65,
+          ipa: "/ˈɪŋ.ɡlɪʃ/",
+          meaning: "tiếng Anh",
+          tip: "Mẹo: Bắt đầu bằng /ɪŋ/ (inh), giữ rõ cụm /ɡl/ và chu môi đuôi /ʃ/.",
+          syllables: [
+            { text: "eng", ipa: "/ˈɪŋ/", vi: "inh", tts: "ing", stress: true, accept: ["ing", "ink", "in", "english"] },
+            { text: "lish", ipa: "/ɡlɪʃ/", vi: "g-lịt-sh", tts: "glish", accept: ["glish", "lish", "dish", "fish", "english"] }
+          ]
+        },
+        {
+          word: "work",
+          group: "report",
+          reportCount: 55,
+          ipa: "/wɜːrk/",
+          meaning: "làm việc",
+          tip: "Mẹo: Tròn môi /w/ + cong lưỡi /ɜːr/, bật nhẹ âm cuối /k/ rõ.",
+          syllables: [
+            { text: "wor", ipa: "/wɜːr/", vi: "uơr", tts: "were", stress: true, accept: ["were", "war", "whir", "word", "work"] },
+            { text: "-k", ipa: "/k/", vi: "bật k", tts: "k", accept: ["k", "kay", "ok", "work"] }
+          ]
+        },
+        {
+          word: "step",
+          group: "report",
+          reportCount: 46,
+          ipa: "/step/",
+          meaning: "bước",
+          tip: "Mẹo: Nguyên âm /e/ ngắn (tránh thành 'steep'), khép môi bật /p/.",
+          syllables: [
+            { text: "st-", ipa: "/st/", vi: "xì s-t", tts: "st", accept: ["st", "set", "stay", "step"] },
+            { text: "-ep", ipa: "/ep/", vi: "ép", tts: "ep", stress: true, accept: ["ep", "app", "ebb", "step"] }
+          ]
+        },
+        {
+          word: "watch",
+          group: "report",
+          reportCount: 42,
+          ipa: "/wɒtʃ/",
+          meaning: "xem / theo dõi",
+          tip: "Mẹo: Nguyên âm ngắn /ɒ/, đuôi /tʃ/ (như 'ch'), không đọc 'wát-xờ'.",
+          syllables: [
+            { text: "wa-", ipa: "/wɒ/", vi: "uo", tts: "wa", stress: true, accept: ["wa", "what", "war", "watch"] },
+            { text: "-tch", ipa: "/tʃ/", vi: "ch", tts: "ch", accept: ["ch", "che", "church", "watch"] }
+          ]
+        },
+        {
+          word: "hello",
+          group: "report",
+          reportCount: 37,
+          ipa: "/həˈloʊ/",
+          meaning: "xin chào",
+          tip: "Mẹo: Nhấn âm 2 'lâu'; nói rõ ngay từ đầu câu, tránh nuốt đầu clip.",
+          syllables: [
+            { text: "hel", ipa: "/hə/", vi: "hờ", tts: "huh", accept: ["huh", "her", "ha", "hello"] },
+            { text: "lo", ipa: "/ˈloʊ/", vi: "lâu", tts: "low", stress: true, accept: ["low", "lo", "no", "hello"] }
+          ]
+        },
+        {
+          word: "skill",
+          group: "report",
+          reportCount: 21,
+          ipa: "/skɪl/",
+          meaning: "kỹ năng",
+          tip: "Mẹo: Cụm /sk/ đầu, đuôi /l/ (đầu lưỡi chạm nướu trên), không thêm âm 'u'.",
+          syllables: [
+            { text: "sk-", ipa: "/sk/", vi: "xì s-k", tts: "sk", accept: ["sk", "sky", "ski", "skill"] },
+            { text: "-ill", ipa: "/ɪl/", vi: "iồl", tts: "ill", stress: true, accept: ["ill", "eel", "hill", "will", "skill"] }
+          ]
+        },
+        {
+          word: "thank",
+          group: "report",
+          reportCount: 19,
+          ipa: "/θæŋk/",
+          meaning: "cảm ơn",
+          tip: "Mẹo: /θ/ đặt đầu lưỡi giữa hai răng thổi hơi, kết thúc bằng /ŋk/.",
+          syllables: [
+            { text: "th-", ipa: "/θ/", vi: "thờ (lưỡi giữa răng)", tts: "th", accept: ["th", "the", "thank"] },
+            { text: "-ank", ipa: "/æŋk/", vi: "ăng-k", tts: "ank", stress: true, accept: ["ank", "ink", "hank", "tank", "thank"] }
+          ]
+        },
+        {
+          word: "sharing",
+          group: "report",
+          reportCount: 15,
+          ipa: "/ˈʃer.ɪŋ/",
+          meaning: "chia sẻ",
+          tip: "Mẹo: Chu môi /ʃ/ + cong lưỡi /er/, nối đuôi -ing (/ɪŋ/).",
+          syllables: [
+            { text: "sha", ipa: "/ˈʃer/", vi: "se-r", tts: "share", stress: true, accept: ["share", "chair", "cher", "sharing"] },
+            { text: "ring", ipa: "/ɪŋ/", vi: "inh", tts: "ing", accept: ["ing", "ring", "in", "sharing"] }
+          ]
+        },
+        {
+          word: "improve",
+          group: "report",
+          reportCount: 15,
+          ipa: "/ɪmˈpruːv/",
+          meaning: "cải thiện",
+          tip: "Mẹo: Nhấn âm 2 'pru-v', bật p+r, kết thúc cắn nhẹ môi dưới /v/.",
+          syllables: [
+            { text: "im", ipa: "/ɪm/", vi: "im", tts: "im", accept: ["im", "in", "him", "improve"] },
+            { text: "prove", ipa: "/ˈpruːv/", vi: "pru-v", tts: "prove", stress: true, accept: ["prove", "proof", "move", "improve"] }
+          ]
+        },
+        {
+          word: "deep",
+          group: "report",
+          reportCount: 13,
+          ipa: "/diːp/",
+          meaning: "sâu sắc",
+          tip: "Mẹo: Kéo dài /iː/, khép môi bật nhẹ âm cuối /p/, đừng nuốt.",
+          syllables: [
+            { text: "dee-", ipa: "/diː/", vi: "đi (dài)", tts: "dee", stress: true, accept: ["dee", "d", "di", "deep"] },
+            { text: "-p", ipa: "/p/", vi: "bật p", tts: "p", accept: ["p", "pea", "pee", "deep"] }
+          ]
+        },
+        {
+          word: "every",
+          group: "report",
+          reportCount: 13,
+          ipa: "/ˈev.ri/",
+          meaning: "mỗi / mọi",
+          tip: "Mẹo: Nhấn âm 1 'év' (cắn nhẹ môi dưới âm /v/) + 'ri'.",
+          syllables: [
+            { text: "ev", ipa: "/ˈev/", vi: "év", tts: "ev", stress: true, accept: ["ev", "have", "ever", "every"] },
+            { text: "ry", ipa: "/ri/", vi: "ri", tts: "ree", accept: ["ree", "ri", "re", "every"] }
+          ]
+        },
+        {
+          word: "steep",
+          group: "report",
+          reportCount: 13,
+          ipa: "/stiːp/",
+          meaning: "dốc / cao",
+          tip: "Mẹo: Xì /st/ + kéo dài /iː/ (phân biệt với 'step' ngắn) + bật /p/.",
+          syllables: [
+            { text: "st-", ipa: "/st/", vi: "xì s-t", tts: "st", accept: ["st", "stay", "steep"] },
+            { text: "-eep", ipa: "/iːp/", vi: "íp (dài)", tts: "eep", stress: true, accept: ["eep", "eat", "it", "keep", "steep"] }
+          ]
+        },
+        {
+          word: "back",
+          group: "report",
+          reportCount: 12,
+          ipa: "/bæk/",
+          meaning: "quay lại / phía sau",
+          tip: "Mẹo: Mở rộng miệng âm /æ/ (giữa a và e), bật rõ âm cuối /k/.",
+          syllables: [
+            { text: "ba-", ipa: "/bæ/", vi: "be (mở miệng)", tts: "ba", stress: true, accept: ["ba", "baa", "bad", "back"] },
+            { text: "-ck", ipa: "/k/", vi: "bật k", tts: "k", accept: ["k", "kay", "back"] }
+          ]
+        },
+        {
+          word: "problem",
+          group: "report",
+          reportCount: 12,
+          ipa: "/ˈprɒb.ləm/",
+          meaning: "vấn đề",
+          tip: "Mẹo: Nhấn âm 1 'próp' (bật p+r rõ) + 'lầm' nhẹ.",
+          syllables: [
+            { text: "prob", ipa: "/ˈprɒb/", vi: "próp", tts: "prob", stress: true, accept: ["prob", "prop", "bob", "problem"] },
+            { text: "lem", ipa: "/ləm/", vi: "lầm", tts: "lum", accept: ["lum", "lamb", "limb", "problem"] }
+          ]
+        },
+        {
+          word: "sometimes",
+          group: "report",
+          reportCount: 11,
+          ipa: "/ˈsʌm.taɪmz/",
+          meaning: "thỉnh thoảng",
+          tip: "Mẹo: Đuôi -s đọc rõ âm /z/ cuối ('tai-mz'), đừng nuốt âm cuối.",
+          syllables: [
+            { text: "some", ipa: "/ˈsʌm/", vi: "săm", tts: "sum", stress: true, accept: ["sum", "some", "sun", "sometimes"] },
+            { text: "times", ipa: "/taɪmz/", vi: "tai-mz", tts: "times", accept: ["times", "time", "dimes", "sometimes"] }
           ]
         }
       ];
@@ -967,9 +1202,13 @@
         launchOnce();
       }
 
+      let currentFilter = "all";
+
       function renderWords() {
         wordListEl.innerHTML = "";
-        WORDS.forEach(function (item) {
+        WORDS.filter(function (item) {
+          return currentFilter === "all" || item.group === currentFilter;
+        }).forEach(function (item) {
           const card = document.createElement("div");
           card.className = "word-card";
 
@@ -991,9 +1230,16 @@
           meaningSpan.className = "word-meaning";
           meaningSpan.textContent = "• " + item.meaning;
 
+          const groupTag = document.createElement("span");
+          groupTag.className = "group-tag" + (item.group === "career" ? " career" : "");
+          groupTag.textContent = item.group === "career"
+            ? "Career"
+            : ("Hay sai (" + item.reportCount + " lần)");
+
           titleRow.appendChild(wordSpan);
           titleRow.appendChild(ipaSpan);
           titleRow.appendChild(meaningSpan);
+          titleRow.appendChild(groupTag);
 
           const feedback = document.createElement("div");
           feedback.className = "word-feedback";
@@ -1146,6 +1392,17 @@
           wordListEl.appendChild(card);
         });
       }
+
+      document.getElementById("filterBar").addEventListener("click", function (e) {
+        const pill = e.target.closest(".filter-pill");
+        if (!pill) return;
+        stopListening();
+        currentFilter = pill.getAttribute("data-filter") || "all";
+        document.querySelectorAll("#filterBar .filter-pill").forEach(function (btn) {
+          btn.classList.toggle("active", btn === pill);
+        });
+        renderWords();
+      });
 
       document.getElementById("resetCountsBtn").addEventListener("click", function () {
         stopListening();
