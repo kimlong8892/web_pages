@@ -380,6 +380,79 @@
       border-color: #dc2626;
     }
 
+    .syllable-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .syllable-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .syllable-chip:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .syllable-chip.stress {
+      border-color: #93c5fd;
+      background: #eff6ff;
+    }
+
+    .syllable-chip.playing {
+      border-color: #2563eb;
+      background: #dbeafe;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.2);
+    }
+
+    .syllable-chunk {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .syllable-chip.stress .syllable-chunk {
+      color: #1d4ed8;
+    }
+
+    .syllable-ipa {
+      font-size: 11.5px;
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .syllable-vi {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .syllable-plus {
+      color: #94a3b8;
+      font-weight: 700;
+      font-size: 13px;
+      user-select: none;
+    }
+
+    .word-tip {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: #475569;
+    }
+
     @media (max-width: 700px) {
       .word-card {
         flex-direction: column;
@@ -475,7 +548,7 @@
       </div>
       <div class="word-list" id="wordList"></div>
       <p class="note" id="speechSupportNote">
-        * Bấm <strong>Nghe</strong> để nghe phát âm mẫu (en-US), sau đó bấm <strong>Nói</strong> và đọc to từ đó. Nếu nói đúng, hệ thống tự động cộng <strong>+1 lần đúng</strong> vào <code>localStorage</code>.
+        * Bấm vào <strong>từng thẻ âm</strong> để nghe riêng âm đó, bấm <strong>🧩 Từng âm</strong> để nghe chậm từng âm rồi ghép lại thành từ hoàn chỉnh, bấm <strong>🔊 Nghe</strong> để nghe cả từ, sau đó bấm <strong>🎤 Nói</strong> để luyện đọc (tự động cộng <strong>+1 lần đúng</strong> vào <code>localStorage</code>).
       </p>
     </div>
   </div>
@@ -484,11 +557,64 @@
     (function () {
       const STORAGE_KEY = "experience_career_pronunciation_counts";
       const WORDS = [
-        { word: "graduated", ipa: "/ˈɡrædʒ.u.eɪ.tɪd/", meaning: "đã tốt nghiệp" },
-        { word: "expert", ipa: "/ˈek.spɜːrt/", meaning: "chuyên gia" },
-        { word: "issues", ipa: "/ˈɪʃ.uːz/", meaning: "các vấn đề" },
-        { word: "responsible", ipa: "/rɪˈspɒn.sə.bəl/", meaning: "chịu trách nhiệm" },
-        { word: "responsibility", ipa: "/rɪˌspɒn.səˈbɪl.ə.ti/", meaning: "trách nhiệm" }
+        {
+          word: "graduated",
+          ipa: "/ˈɡrædʒ.u.eɪ.tɪd/",
+          meaning: "đã tốt nghiệp",
+          tip: "Mẹo: Nhấn âm 1 (grăj), nối nhẹ u + ây + tịt.",
+          syllables: [
+            { text: "grad", ipa: "/ˈɡrædʒ/", vi: "grăj", tts: "grad", stress: true },
+            { text: "u", ipa: "/u/", vi: "iu", tts: "you" },
+            { text: "a", ipa: "/eɪ/", vi: "ây", tts: "ay" },
+            { text: "ted", ipa: "/tɪd/", vi: "tịt", tts: "tid" }
+          ]
+        },
+        {
+          word: "expert",
+          ipa: "/ˈek.spɜːrt/",
+          meaning: "chuyên gia",
+          tip: "Mẹo: Tách rõ 'ek' (có âm k) + 'spơrt' (s + p + cong lưỡi r + t).",
+          syllables: [
+            { text: "ex", ipa: "/ˈek/", vi: "ếch", tts: "eck", stress: true },
+            { text: "pert", ipa: "/spɜːrt/", vi: "spơrt", tts: "spurt" }
+          ]
+        },
+        {
+          word: "issues",
+          ipa: "/ˈɪʃ.uːz/",
+          meaning: "các vấn đề",
+          tip: "Mẹo: Chu môi đọc 'ít-sh' rồi nối 'u-z' (rung âm z cuối).",
+          syllables: [
+            { text: "iss", ipa: "/ˈɪʃ/", vi: "ít-sh", tts: "ish", stress: true },
+            { text: "ues", ipa: "/uːz/", vi: "u-z", tts: "ooze" }
+          ]
+        },
+        {
+          word: "responsible",
+          ipa: "/rɪˈspɒn.sə.bəl/",
+          meaning: "chịu trách nhiệm",
+          tip: "Mẹo: Nhấn mạnh âm 2 'spón', các âm sau đọc nhẹ và lướt.",
+          syllables: [
+            { text: "re", ipa: "/rɪ/", vi: "rì", tts: "ri" },
+            { text: "spon", ipa: "/ˈspɒn/", vi: "spón", tts: "spon", stress: true },
+            { text: "si", ipa: "/sə/", vi: "sờ", tts: "suh" },
+            { text: "ble", ipa: "/bəl/", vi: "bồl", tts: "bull" }
+          ]
+        },
+        {
+          word: "responsibility",
+          ipa: "/rɪˌspɒn.səˈbɪl.ə.ti/",
+          meaning: "trách nhiệm",
+          tip: "Mẹo: Nhấn phụ ở 'spòn', nhấn chính ở 'bíl'.",
+          syllables: [
+            { text: "re", ipa: "/rɪ/", vi: "rì", tts: "ri" },
+            { text: "spon", ipa: "/ˌspɒn/", vi: "spòn", tts: "spon" },
+            { text: "si", ipa: "/sə/", vi: "sờ", tts: "suh" },
+            { text: "bi", ipa: "/ˈbɪl/", vi: "bíl", tts: "bill", stress: true },
+            { text: "li", ipa: "/ə/", vi: "ờ", tts: "uh" },
+            { text: "ty", ipa: "/ti/", vi: "ti", tts: "tee" }
+          ]
+        }
       ];
 
       function loadCounts() {
@@ -526,13 +652,55 @@
           .trim();
       }
 
-      function speakSample(word) {
+      let sequenceRunId = 0;
+
+      function speakSample(word, rate) {
         if (!("speechSynthesis" in window)) return;
+        sequenceRunId++;
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(word);
         utter.lang = "en-US";
-        utter.rate = 0.85;
+        utter.rate = rate || 0.85;
         window.speechSynthesis.speak(utter);
+      }
+
+      function speakSyllableSequence(item, chips) {
+        if (!("speechSynthesis" in window)) return;
+        const runId = ++sequenceRunId;
+        window.speechSynthesis.cancel();
+        document.querySelectorAll(".syllable-chip.playing").forEach(function (el) {
+          el.classList.remove("playing");
+        });
+
+        let idx = 0;
+        function next() {
+          if (runId !== sequenceRunId) return;
+          chips.forEach(function (c) { c.classList.remove("playing"); });
+
+          if (idx < item.syllables.length) {
+            const syl = item.syllables[idx];
+            const chip = chips[idx];
+            if (chip) chip.classList.add("playing");
+            const utter = new SpeechSynthesisUtterance(syl.tts);
+            utter.lang = "en-US";
+            utter.rate = 0.72;
+            utter.onend = function () {
+              if (runId !== sequenceRunId) return;
+              idx++;
+              setTimeout(next, 280);
+            };
+            window.speechSynthesis.speak(utter);
+          } else {
+            setTimeout(function () {
+              if (runId !== sequenceRunId) return;
+              const fullUtter = new SpeechSynthesisUtterance(item.word);
+              fullUtter.lang = "en-US";
+              fullUtter.rate = 0.8;
+              window.speechSynthesis.speak(fullUtter);
+            }, 350);
+          }
+        }
+        next();
       }
 
       let activeRecognition = null;
@@ -654,10 +822,61 @@
           titleRow.appendChild(ipaSpan);
           titleRow.appendChild(meaningSpan);
 
+          const syllableRow = document.createElement("div");
+          syllableRow.className = "syllable-row";
+          const chips = [];
+
+          item.syllables.forEach(function (syl, index) {
+            if (index > 0) {
+              const plus = document.createElement("span");
+              plus.className = "syllable-plus";
+              plus.textContent = "·";
+              syllableRow.appendChild(plus);
+            }
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "syllable-chip" + (syl.stress ? " stress" : "");
+            chip.title = "Bấm để nghe âm \"" + syl.text + "\"";
+
+            const chunkEl = document.createElement("span");
+            chunkEl.className = "syllable-chunk";
+            chunkEl.textContent = syl.text;
+
+            const sylIpaEl = document.createElement("span");
+            sylIpaEl.className = "syllable-ipa";
+            sylIpaEl.textContent = syl.ipa;
+
+            const viEl = document.createElement("span");
+            viEl.className = "syllable-vi";
+            viEl.textContent = syl.vi;
+
+            chip.appendChild(chunkEl);
+            chip.appendChild(sylIpaEl);
+            chip.appendChild(viEl);
+
+            chip.addEventListener("click", function () {
+              document.querySelectorAll(".syllable-chip.playing").forEach(function (el) {
+                el.classList.remove("playing");
+              });
+              chip.classList.add("playing");
+              speakSample(syl.tts, 0.72);
+              setTimeout(function () { chip.classList.remove("playing"); }, 650);
+            });
+
+            chips.push(chip);
+            syllableRow.appendChild(chip);
+          });
+
+          const tipEl = document.createElement("div");
+          tipEl.className = "word-tip";
+          tipEl.textContent = item.tip;
+
           const feedback = document.createElement("div");
           feedback.className = "word-feedback";
 
           info.appendChild(titleRow);
+          info.appendChild(syllableRow);
+          info.appendChild(tipEl);
           info.appendChild(feedback);
 
           const actions = document.createElement("div");
@@ -667,12 +886,21 @@
           countBadge.className = "count-badge";
           countBadge.textContent = "Đúng: " + (counts[item.word] || 0) + " lần";
 
+          const stepBtn = document.createElement("button");
+          stepBtn.type = "button";
+          stepBtn.className = "btn-action";
+          stepBtn.textContent = "🧩 Từng âm";
+          stepBtn.title = "Nghe chậm từng âm rồi ghép thành từ hoàn chỉnh";
+          stepBtn.addEventListener("click", function () {
+            speakSyllableSequence(item, chips);
+          });
+
           const listenBtn = document.createElement("button");
           listenBtn.type = "button";
           listenBtn.className = "btn-action";
           listenBtn.textContent = "🔊 Nghe";
           listenBtn.addEventListener("click", function () {
-            speakSample(item.word);
+            speakSample(item.word, 0.85);
           });
 
           const speakBtn = document.createElement("button");
@@ -684,6 +912,7 @@
           });
 
           actions.appendChild(countBadge);
+          actions.appendChild(stepBtn);
           actions.appendChild(listenBtn);
           actions.appendChild(speakBtn);
 
