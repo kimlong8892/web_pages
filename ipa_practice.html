@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bảng IPA Nguyên Âm Đơn &amp; Đôi — Luyện Phát Âm</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --card-sub: #f8fafc;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --purple: #7c3aed;
+      --purple-soft: #f3e8ff;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #0f172a;
+      --card-sub: #162033;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --green: #4ade80;
+      --green-soft: rgba(22, 163, 74, 0.18);
+      --amber: #fbbf24;
+      --amber-soft: rgba(217, 119, 6, 0.18);
+      --red: #f87171;
+      --red-soft: rgba(220, 38, 38, 0.18);
+      --purple: #c084fc;
+      --purple-soft: rgba(124, 58, 237, 0.18);
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 20px 16px 60px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .back-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-pill {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .stat-box {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .stat-val {
+      font-size: 22px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      padding: 10px 0;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .speed-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .speed-box select {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 24px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .badge.long { background: var(--purple-soft); color: var(--purple); }
+    .badge.short { background: var(--amber-soft); color: var(--amber); }
+    .badge.diph { background: var(--green-soft); color: var(--green); }
+
+    .ipa-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 14px;
+    }
+
+    .ipa-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .ipa-card.mastered {
+      border-color: var(--green);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .symbol-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ipa-symbol {
+      font-size: 32px;
+      font-weight: 800;
+      font-family: "Lucida Sans Unicode", "DejaVu Sans", "Segoe UI", sans-serif;
+      background: var(--accent-soft);
+      color: var(--accent);
+      min-width: 72px;
+      height: 58px;
+      padding: 0 12px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.5px;
+    }
+
+    .ipa-meta h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .ipa-meta .sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .master-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--card-sub);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .master-pill.ok {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: transparent;
+    }
+
+    .mouth-tip {
+      font-size: 13px;
+      background: var(--card-sub);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 0 8px 8px 0;
+    }
+    .mouth-tip b { color: var(--text); }
+
+    .vn-warn {
+      font-size: 12.5px;
+      color: var(--amber);
+      background: var(--amber-soft);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .words-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .word-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card-sub);
+      transition: all 0.15s ease;
+    }
+    .word-row.listening {
+      border-color: var(--red);
+      background: var(--red-soft);
+    }
+    .word-row.correct {
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+    .word-row.wrong {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .word-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
+      min-width: 0;
+    }
+    .word-en {
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .word-ipa {
+      font-size: 13px;
+      color: var(--accent);
+      font-family: "Lucida Sans Unicode", "DejaVu Sans", sans-serif;
+    }
+    .word-vi {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .word-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mini-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .mini-btn.rec.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .feedback-line {
+      font-size: 12px;
+      min-height: 18px;
+      color: var(--muted);
+    }
+    .feedback-line.ok { color: var(--green); font-weight: 600; }
+    .feedback-line.err { color: var(--amber); font-weight: 600; }
+
+    /* Minimal pairs */
+    .pairs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 12px;
+    }
+
+    .pair-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .pair-head {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .pair-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .pair-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .pair-item {
+      border: 1px solid var(--border);
+      background: var(--card-sub);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .pair-item.listening { border-color: var(--red); background: var(--red-soft); }
+    .pair-item.correct { border-color: var(--green); background: var(--green-soft); }
+    .pair-item.wrong { border-color: var(--amber); background: var(--amber-soft); }
+
+    .pair-btns {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 520px) {
+      .ipa-grid, .pairs-grid { grid-template-columns: 1fr; }
+      .hero { padding: 16px; }
+    }
+  </style>
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "dark" || (!t && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a class="back-link" href="index.html">← Danh sách trang</a>
+      <div class="controls-top">
+        <button class="btn-pill" id="btn-reset" type="button">↺ Xoá tiến độ</button>
+        <button class="btn-pill" id="btn-theme" type="button">🌙 Giao diện tối</button>
+      </div>
+    </div>
+
+    <section class="hero">
+      <h1>Bảng IPA Đầy Đủ: 12 Nguyên Âm Đơn &amp; 8 Nguyên Âm Đôi</h1>
+      <p>
+        Luyện từng âm chuẩn tiếng Anh: xem khẩu hình tiếng Việt, lỗi người Việt hay mắc, bấm <b>🔊 Nghe</b> để nghe mẫu và bấm <b>🎤 Nói</b> để máy chấm phát âm (dùng Chrome/Edge, bật micro).
+      </p>
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-label">Tổng số âm</div>
+          <div class="stat-val" id="stat-total">20 âm</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Đã luyện đúng</div>
+          <div class="stat-val" id="stat-mastered">0 / 20</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Từ đã đọc đúng</div>
+          <div class="stat-val" id="stat-words">0 / 60</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-filter="all" type="button">Tất cả (20 âm)</button>
+        <button class="tab-btn" data-filter="mono" type="button">12 Nguyên âm đơn</button>
+        <button class="tab-btn" data-filter="diph" type="button">8 Nguyên âm đôi</button>
+        <button class="tab-btn" data-filter="pairs" type="button">Cặp dễ nhầm lẫn</button>
+      </div>
+      <div class="speed-box">
+        <label for="rate-sel">Tốc độ:</label>
+        <select id="rate-sel">
+          <option value="0.6">Chậm 0.6×</option>
+          <option value="0.8" selected>Vừa 0.8×</option>
+          <option value="1">Thường 1.0×</option>
+        </select>
+        <label for="accent-sel">Giọng:</label>
+        <select id="accent-sel">
+          <option value="en-US" selected>Anh - Mỹ (US)</option>
+          <option value="en-GB">Anh - Anh (UK)</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="sec-mono">
+      <div class="section-title">
+        <span>Nguyên Âm Đơn (Monophthongs)</span>
+        <span class="badge">12 âm: 5 dài · 7 ngắn</span>
+      </div>
+      <div class="ipa-grid" id="grid-mono"></div>
+    </div>
+
+    <div id="sec-diph">
+      <div class="section-title">
+        <span>Nguyên Âm Đôi (Diphthongs)</span>
+        <span class="badge diph">8 âm lướt</span>
+      </div>
+      <div class="ipa-grid" id="grid-diph"></div>
+    </div>
+
+    <div id="sec-pairs">
+      <div class="section-title">
+        <span>Cặp Tối Thiểu Dễ Nhầm Lẫn (Minimal Pairs)</span>
+        <span class="badge short">Luyện phân biệt</span>
+      </div>
+      <div class="pairs-grid" id="grid-pairs"></div>
+    </div>
+  </div>
+
+  <script>
+    const IPA_DATA = [
+      // ====== 12 NGUYÊN ÂM ĐƠN (MONOPHTHONGS) ======
+      {
+        id: "i-long",
+        type: "mono",
+        subtype: "long",
+        symbol: "/iː/",
+        name: "i dài — căng môi",
+        pos: "Trước · Cao · Dẹt môi",
+        tip: "Kéo khóe miệng sang hai bên như đang cười mỉm, lưỡi nâng cao sát vòm trên, kéo dài hơi.",
+        warn: "Hay bị đọc ngắn thành /ɪ/ → làm 'sheep' nghe thành 'ship', 'leave' thành 'live'.",
+        words: [
+          { w: "sheep", ipa: "/ʃiːp/", vi: "con cừu" },
+          { w: "seat", ipa: "/siːt/", vi: "chỗ ngồi" },
+          { w: "leave", ipa: "/liːv/", vi: "rời đi" }
+        ]
+      },
+      {
+        id: "i-short",
+        type: "mono",
+        subtype: "short",
+        symbol: "/ɪ/",
+        name: "i ngắn — thả lỏng",
+        pos: "Trước · Hơi cao · Thả lỏng",
+        tip: "Môi thả lỏng hoàn toàn (không cười), phát âm dứt khoát giữa 'i' và 'ê' trong cổ họng.",
+        warn: "Đừng đọc giống 'i' tiếng Việt kéo dài; âm này cực ngắn và hơi trầm hơn /iː/.",
+        words: [
+          { w: "ship", ipa: "/ʃɪp/", vi: "con tàu" },
+          { w: "sit", ipa: "/sɪt/", vi: "ngồi" },
+          { w: "live", ipa: "/lɪv/", vi: "sống" }
+        ]
+      },
+      {
+        id: "u-short",
+        type: "mono",
+        subtype: "short",
+        symbol: "/ʊ/",
+        name: "u ngắn — thả lỏng",
+        pos: "Sau · Hơi cao · Hơi tròn môi",
+        tip: "Môi hơi chúm nhẹ và thả lỏng (không chu nhọn), âm phát ra ngắn giữa 'u' và 'ư'.",
+        warn: "Hay đọc thành 'u' dài của tiếng Việt làm 'pull' giống 'pool', 'full' giống 'fool'.",
+        words: [
+          { w: "book", ipa: "/bʊk/", vi: "quyển sách" },
+          { w: "good", ipa: "/ɡʊd/", vi: "tốt" },
+          { w: "pull", ipa: "/pʊl/", vi: "kéo" }
+        ]
+      },
+      {
+        id: "u-long",
+        type: "mono",
+        subtype: "long",
+        symbol: "/uː/",
+        name: "u dài — chu môi",
+        pos: "Sau · Cao · Tròn môi căng",
+        tip: "Chu môi tròn nhỏ như đang huýt sáo, cuống lưỡi nâng lên cao, giữ âm dài.",
+        warn: "Phải chu môi rõ và giữ hơi dài hơn hẳn /ʊ/.",
+        words: [
+          { w: "pool", ipa: "/puːl/", vi: "hồ bơi" },
+          { w: "food", ipa: "/fuːd/", vi: "thức ăn" },
+          { w: "blue", ipa: "/bluː/", vi: "màu xanh dương" }
+        ]
+      },
+      {
+        id: "e-short",
+        type: "mono",
+        subtype: "short",
+        symbol: "/e/",
+        name: "e ngắn",
+        pos: "Trước · Vừa · Miệng mở vừa",
+        tip: "Mở miệng tự nhiên vừa phải, lưỡi đặt ở giữa, phát âm gần giống 'e' tiếng Việt nhưng gọn và dứt.",
+        warn: "Không mở hàm quá to như /æ/ (dễ nhầm 'bed' với 'bad', 'men' với 'man').",
+        words: [
+          { w: "bed", ipa: "/bed/", vi: "cái giường" },
+          { w: "men", ipa: "/men/", vi: "những người đàn ông" },
+          { w: "head", ipa: "/hed/", vi: "cái đầu" }
+        ]
+      },
+      {
+        id: "schwa",
+        type: "mono",
+        subtype: "short",
+        symbol: "/ə/",
+        name: "Âm ơ ngắn (Schwa)",
+        pos: "Giữa · Thả lỏng hoàn toàn",
+        tip: "Âm phổ biến nhất tiếng Anh! Thả lỏng môi, lưỡi, hàm — bật nhẹ một tiếng 'ơ' cực ngắn, không nhấn.",
+        warn: "Người Việt hay đọc rõ từng nguyên âm không trọng âm thay vì lướt về /ə/ (vd: 'about' đọc rõ 'a-bao').",
+        words: [
+          { w: "about", ipa: "/əˈbaʊt/", vi: "về, khoảng" },
+          { w: "teacher", ipa: "/ˈtiːtʃə(r)/", vi: "giáo viên" },
+          { w: "support", ipa: "/səˈpɔːt/", vi: "hỗ trợ" }
+        ]
+      },
+      {
+        id: "er-long",
+        type: "mono",
+        subtype: "long",
+        symbol: "/ɜː/",
+        name: "ơ dài (cong lưỡi ở Mỹ /ɜːr/)",
+        pos: "Giữa · Vừa · Kéo dài",
+        tip: "Môi hơi mở tự nhiên, kéo dài âm 'ơ' trầm; giọng Mỹ cong nhẹ đầu lưỡi lên (nhưng không chạm vòm).",
+        warn: "Tránh đọc như 'ơ' ngắn tiếng Việt hoặc thiếu độ cong lưỡi ở các từ có 'ir/er/ur/or'.",
+        words: [
+          { w: "work", ipa: "/wɜːrk/", vi: "làm việc" },
+          { w: "bird", ipa: "/bɜːrd/", vi: "con chim" },
+          { w: "learn", ipa: "/lɜːrn/", vi: "học" }
+        ]
+      },
+      {
+        id: "or-long",
+        type: "mono",
+        subtype: "long",
+        symbol: "/ɔː/",
+        name: "o dài — tròn môi",
+        pos: "Sau · Vừa · Tròn môi",
+        tip: "Môi tròn hơi chu về phía trước, hạ hàm nhẹ, kéo dài âm 'o' sâu trong khoang miệng.",
+        warn: "Dễ nhầm với /ɒ/ hoặc /əʊ/ (vd: 'caught' vs 'coat', 'walk' vs 'work').",
+        words: [
+          { w: "door", ipa: "/dɔː(r)/", vi: "cửa" },
+          { w: "walk", ipa: "/wɔːk/", vi: "đi bộ" },
+          { w: "talk", ipa: "/tɔːk/", vi: "nói chuyện" }
+        ]
+      },
+      {
+        id: "ae",
+        type: "mono",
+        subtype: "short",
+        symbol: "/æ/",
+        name: "a bẹt (e-a)",
+        pos: "Trước · Thấp · Mở rộng hàm",
+        tip: "Hạ hàm dưới xuống sâu, mở miệng rộng theo chiều dọc lẫn ngang, ép đầu lưỡi chạm răng dưới, phát âm lai giữa 'a' và 'e'.",
+        warn: "Lỗi kinh điển: đọc thành /e/ làm 'bad' giống 'bed', 'man' giống 'men'. Phải hạ hàm thật thấp!",
+        words: [
+          { w: "bad", ipa: "/bæd/", vi: "tệ" },
+          { w: "man", ipa: "/mæn/", vi: "đàn ông" },
+          { w: "happy", ipa: "/ˈhæpi/", vi: "vui vẻ" }
+        ]
+      },
+      {
+        id: "wedge",
+        type: "mono",
+        subtype: "short",
+        symbol: "/ʌ/",
+        name: "ă / â ngắn — bật bụng",
+        pos: "Giữa-sau · Hơi thấp · Ngắn",
+        tip: "Miệng mở vừa tự nhiên, lưỡi thả lỏng ở giữa, bật hơi ngắn từ bụng giống giữa 'ă' và 'â'.",
+        warn: "Hay bị đọc thành 'u' hoặc 'a' dài (vd: 'cut' ≠ 'cat', 'study' đọc 'sờ-ta-đi' thay vì /ˈstʌdi/).",
+        words: [
+          { w: "cup", ipa: "/kʌp/", vi: "cái cốc" },
+          { w: "love", ipa: "/lʌv/", vi: "yêu" },
+          { w: "study", ipa: "/ˈstʌdi/", vi: "học" }
+        ]
+      },
+      {
+        id: "ah-long",
+        type: "mono",
+        subtype: "long",
+        symbol: "/ɑː/",
+        name: "a dài — mở họng",
+        pos: "Sau · Thấp · Thả lỏng",
+        tip: "Mở miệng rộng thoải mái như khi bác sĩ khám họng nói 'Aaa', hạ lưỡi thấp, kéo dài âm từ sâu trong họng.",
+        warn: "Đừng đọc hẹp và ngắn như 'a' tiếng Việt; hãy mở họng sâu và giữ hơi dài.",
+        words: [
+          { w: "car", ipa: "/kɑːr/", vi: "xe hơi" },
+          { w: "start", ipa: "/stɑːrt/", vi: "bắt đầu" },
+          { w: "father", ipa: "/ˈfɑːðər/", vi: "bố" }
+        ]
+      },
+      {
+        id: "o-short",
+        type: "mono",
+        subtype: "short",
+        symbol: "/ɒ/",
+        name: "o ngắn (Anh-Anh; Mỹ gần /ɑː/)",
+        pos: "Sau · Thấp · Hơi tròn môi",
+        tip: "Hạ hàm thấp, môi hơi tròn nhẹ, phát âm 'o' thật ngắn và dứt khoát (ở giọng Mỹ thường mở rộng hơn thành /ɑː/).",
+        warn: "Tránh kéo dài thành /ɔː/ hoặc khép môi quá kín.",
+        words: [
+          { w: "hot", ipa: "/hɒt/", vi: "nóng" },
+          { w: "stop", ipa: "/stɒp/", vi: "dừng lại" },
+          { w: "job", ipa: "/dʒɒb/", vi: "công việc" }
+        ]
+      },
+
+      // ====== 8 NGUYÊN ÂM ĐÔI (DIPHTHONGS) ======
+      {
+        id: "ei",
+        type: "diph",
+        subtype: "diph",
+        symbol: "/eɪ/",
+        name: "Lướt e → ɪ",
+        pos: "Lướt lên trước",
+        tip: "Bắt đầu bằng /e/ rõ rồi lướt nhanh lên /ɪ/ (gần như 'êy'). Miệng hơi khép lại ở cuối âm.",
+        warn: "Người Việt hay đọc cụt thành 'ê' (vd: 'make' đọc 'mếk', 'name' đọc 'nêm') thiếu phần lướt /ɪ/.",
+        words: [
+          { w: "make", ipa: "/meɪk/", vi: "làm" },
+          { w: "name", ipa: "/neɪm/", vi: "tên" },
+          { w: "day", ipa: "/deɪ/", vi: "ngày" }
+        ]
+      },
+      {
+        id: "ai",
+        type: "diph",
+        subtype: "diph",
+        symbol: "/aɪ/",
+        name: "Lướt a → ɪ",
+        pos: "Lướt lên trước",
+        tip: "Mở miệng rộng ở /a/ rồi nâng lưỡi lướt lên /ɪ/ (gần như 'ai' nhưng giữ rõ phần lướt ở cuối).",
+        warn: "Không nuốt âm cuối sau /aɪ/ (vd: 'time' phải khép môi /m/, 'like' phải bật /k/).",
+        words: [
+          { w: "time", ipa: "/taɪm/", vi: "thời gian" },
+          { w: "like", ipa: "/laɪk/", vi: "thích" },
+          { w: "try", ipa: "/traɪ/", vi: "thử" }
+        ]
+      },
+      {
+        id: "oi",
+        type: "diph",
+        subtype: "diph",
+        symbol: "/ɔɪ/",
+        name: "Lướt ɔ → ɪ",
+        pos: "Lướt lên trước",
+        tip: "Tròn môi phát âm /ɔ/ rồi dẹt dần sang hai bên lướt lên /ɪ/ (gần như 'oi').",
+        warn: "Giữ âm đầu đủ tròn trước khi chuyển sang /ɪ/.",
+        words: [
+          { w: "boy", ipa: "/bɔɪ/", vi: "cậu bé" },
+          { w: "voice", ipa: "/vɔɪs/", vi: "giọng nói" },
+          { w: "choice", ipa: "/tʃɔɪs/", vi: "sự lựa chọn" }
+        ]
+      },
+      {
+        id: "ou",
+        type: "diph",
+        subtype: "diph",
+        symbol: "/əʊ/",
+        name: "Lướt ə → ʊ (Mỹ: /oʊ/)",
+        pos: "Lướt lên sau",
+        tip: "Bắt đầu ở /ə/ (hoặc /o/) miệng thả lỏng, sau đó chu môi tròn dần lướt sang /ʊ/ (gần như 'âu' hoặc 'ôu').",
+        warn: "Lỗi cực phổ biến: đọc cứng thành 'ô' tiếng Việt ('go' thành 'gô', 'know' thành 'nô') mà không chu môi ở cuối.",
+        words: [
+          { w: "go", ipa: "/ɡəʊ/", vi: "đi" },
+          { w: "know", ipa: "/nəʊ/", vi: "biết" },
+          { w: "home", ipa: "/həʊm/", vi: "nhà" }
+        ]
+      },
+      {
+        id: "au",
+        type: "diph",
+        subtype: "diph",
+        symbol: "/aʊ/",
+        name: "Lướt a → ʊ",
+        pos: "Lướt lên sau",
+        tip: "Mở miệng rộng ở /a/ rồi nhanh chóng chu tròn môi lướt sang /ʊ/ (gần như 'ao' nhưng cuối âm tròn môi).",
+        warn: "Đọc nhẹ phần /ʊ/ ở cuối, tránh đọc bẹt thành 'ao' quá gắt.",
+        words: [
+          { w: "now", ipa: "/naʊ/", vi: "bây giờ" },
+          { w: "about", ipa: "/əˈbaʊt/", vi: "về" },
+          { w: "house", ipa: "/haʊs/", vi: "ngôi nhà" }
+        ]
+      },
+      {
+        id: "ia",
+        type: "diph",
+        subtype: "diph",
+        symbol: "/ɪə/",
+        name: "Lướt ɪ → ə (Mỹ: /ɪr/)",
+        pos: "Lướt về giữa",
+        tip: "Bắt đầu bằng /ɪ/ ngắn rồi thả lỏng lưỡi lướt về /ə/ (giọng Mỹ thêm cong lưỡi /r/ ở cuối).",
+        warn: "Hay bị đọc thành 'ia' kéo dài không thả lỏng về /ə/.",
+        words: [
+          { w: "here", ipa: "/hɪə(r)/", vi: "ở đây" },
+          { w: "near", ipa: "/nɪə(r)/", vi: "gần" },
+          { w: "clear", ipa: "/klɪə(r)/", vi: "rõ ràng" }
+        ]
+      },
+      {
+        id: "ea",
+        type: "diph",
+        subtype: "diph",
+        symbol: "/eə/",
+        name: "Lướt e → ə (Mỹ: /er/)",
+        pos: "Lướt về giữa",
+        tip: "Phát âm /e/ hơi mở rồi lướt nhẹ về /ə/ (giọng Mỹ cong lưỡi /r/ ở cuối).",
+        warn: "Không đọc thành 'e' cụt; cần có độ lướt nhẹ vào giữa khoang miệng.",
+        words: [
+          { w: "there", ipa: "/ðeə(r)/", vi: "ở đó" },
+          { w: "share", ipa: "/ʃeə(r)/", vi: "chia sẻ" },
+          { w: "care", ipa: "/keə(r)/", vi: "quan tâm" }
+        ]
+      },
+      {
+        id: "ua",
+        type: "diph",
+        subtype: "diph",
+        symbol: "/ʊə/",
+        name: "Lướt ʊ → ə (Mỹ: /ʊr/)",
+        pos: "Lướt về giữa",
+        tip: "Bắt đầu với /ʊ/ hơi tròn môi rồi thả lỏng lướt về /ə/ (giọng Mỹ thường đọc /ʊr/ hoặc /ɔːr/).",
+        warn: "Chú ý chuyển từ môi hơi tròn sang thả lỏng tự nhiên.",
+        words: [
+          { w: "tour", ipa: "/tʊə(r)/", vi: "chuyến tham quan" },
+          { w: "sure", ipa: "/ʃʊə(r)/", vi: "chắc chắn" },
+          { w: "pure", ipa: "/pjʊə(r)/", vi: "tinh khiết" }
+        ]
+      }
+    ];
+
+    const MINIMAL_PAIRS = [
+      {
+        title: "/iː/ (dài, cười) vs /ɪ/ (ngắn, thả lỏng)",
+        note: "Căng khóe miệng ở từ trái; thả lỏng và dứt khoát ở từ phải.",
+        a: { w: "sheep", ipa: "/ʃiːp/", vi: "con cừu" },
+        b: { w: "ship", ipa: "/ʃɪp/", vi: "con tàu" }
+      },
+      {
+        title: "/e/ (miệng vừa) vs /æ/ (hạ hàm sâu)",
+        note: "Hạ hàm dưới thật thấp ở từ phải để không bị nghe thành từ trái.",
+        a: { w: "bed", ipa: "/bed/", vi: "cái giường" },
+        b: { w: "bad", ipa: "/bæd/", vi: "tệ" }
+      },
+      {
+        title: "/uː/ (chu môi dài) vs /ʊ/ (thả lỏng ngắn)",
+        note: "Chu môi nhỏ và kéo dài ở từ trái; thả lỏng nhanh ở từ phải.",
+        a: { w: "pool", ipa: "/puːl/", vi: "hồ bơi" },
+        b: { w: "pull", ipa: "/pʊl/", vi: "kéo" }
+      },
+      {
+        title: "/æ/ (a bẹt) vs /ʌ/ (ă-â bật bụng)",
+        note: "Từ trái mở miệng ngang + hạ hàm; từ phải bật ngắn từ bụng.",
+        a: { w: "cat", ipa: "/kæt/", vi: "con mèo" },
+        b: { w: "cut", ipa: "/kʌt/", vi: "cắt" }
+      },
+      {
+        title: "/eɪ/ (lướt ê→ɪ) vs /e/ (e ngắn)",
+        note: "Từ trái phải lướt lên /ɪ/; từ phải dừng gọn ở /e/.",
+        a: { w: "main", ipa: "/meɪn/", vi: "chính" },
+        b: { w: "men", ipa: "/men/", vi: "đàn ông" }
+      },
+      {
+        title: "/əʊ/ (lướt ơ→ʊ) vs /ɔː/ (o dài)",
+        note: "Từ trái kết thúc bằng chu môi /ʊ/; từ phải giữ tròn môi sâu /ɔː/.",
+        a: { w: "coat", ipa: "/kəʊt/", vi: "áo khoác" },
+        b: { w: "caught", ipa: "/kɔːt/", vi: "đã bắt" }
+      },
+      {
+        title: "/ɜːr/ (ơ dài cong lưỡi) vs /ɔː/ (o dài)",
+        note: "Cặp rất dễ nhầm khi nói về công việc: 'work' (/ɜːr/) vs 'walk' (/ɔː/).",
+        a: { w: "work", ipa: "/wɜːrk/", vi: "làm việc" },
+        b: { w: "walk", ipa: "/wɔːk/", vi: "đi bộ" }
+      },
+      {
+        title: "/ɪə/ (i-ơ) vs /eə/ (e-ơ)",
+        note: "Khẩu hình đầu khác nhau rõ: /ɪ/ (hẹp) vs /e/ (mở vừa).",
+        a: { w: "here", ipa: "/hɪə(r)/", vi: "ở đây" },
+        b: { w: "hair", ipa: "/heə(r)/", vi: "tóc" }
+      }
+    ];
+
+    const STORAGE_KEY = "ipa_practice_progress_v1";
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    function loadProgress() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveProgress(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    let progress = loadProgress();
+    let activeRec = null;
+
+    function speakWord(text) {
+      if (!("speechSynthesis" in window)) {
+        alert("Trình duyệt không hỗ trợ đọc mẫu.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const lang = document.getElementById("accent-sel").value;
+      const rate = parseFloat(document.getElementById("rate-sel").value) || 0.8;
+      u.lang = lang;
+      u.rate = rate;
+      const voices = window.speechSynthesis.getVoices();
+      const match = voices.find(v => v.lang === lang) || voices.find(v => v.lang && v.lang.startsWith("en"));
+      if (match) u.voice = match;
+      window.speechSynthesis.speak(u);
+    }
+
+    function normalizeText(s) {
+      return (s || "").toLowerCase().replace(/[^a-z0-9\s']/g, " ").replace(/\s+/g, " ").trim();
+    }
+
+    function recognizeWord(targetWord, rowEl, feedbackEl, btnEl, onSuccess) {
+      if (!SpeechRecognition) {
+        feedbackEl.className = "feedback-line err";
+        feedbackEl.textContent = "Trình duyệt chưa hỗ trợ chấm nói (hãy dùng Chrome hoặc Edge).";
+        return;
+      }
+      if (activeRec) {
+        try { activeRec.abort(); } catch (e) {}
+        activeRec = null;
+      }
+
+      const rec = new SpeechRecognition();
+      activeRec = rec;
+      rec.lang = document.getElementById("accent-sel").value || "en-US";
+      rec.interimResults = false;
+      rec.maxAlternatives = 3;
+
+      rowEl.classList.remove("correct", "wrong");
+      rowEl.classList.add("listening");
+      btnEl.classList.add("active");
+      feedbackEl.className = "feedback-line";
+      feedbackEl.textContent = `Đang nghe... hãy đọc "${targetWord}"`;
+
+      let settled = false;
+      rec.onresult = (ev) => {
+        settled = true;
+        const first = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
+        const heardNorm = normalizeText(first);
+        const targetNorm = normalizeText(targetWord);
+        const tokens = heardNorm.split(" ");
+        const ok = heardNorm === targetNorm || tokens[0] === targetNorm;
+
+        rowEl.classList.remove("listening");
+        btnEl.classList.remove("active");
+
+        if (ok) {
+          rowEl.classList.add("correct");
+          feedbackEl.className = "feedback-line ok";
+          feedbackEl.textContent = `✓ Chuẩn! Máy nghe: "${first}"`;
+          if (onSuccess) onSuccess();
+        } else {
+          rowEl.classList.add("wrong");
+          feedbackEl.className = "feedback-line err";
+          feedbackEl.textContent = `Chưa khớp ("${first || "..."}") — thử lại nhé!`;
+        }
+      };
+
+      rec.onerror = (ev) => {
+        settled = true;
+        rowEl.classList.remove("listening");
+        btnEl.classList.remove("active");
+        feedbackEl.className = "feedback-line err";
+        feedbackEl.textContent = ev.error === "not-allowed"
+          ? "Bạn chưa cấp quyền micro."
+          : `Không nghe rõ (${ev.error}). Thử nói to và rõ hơn.`;
+      };
+
+      rec.onend = () => {
+        activeRec = null;
+        if (!settled) {
+          rowEl.classList.remove("listening");
+          btnEl.classList.remove("active");
+        }
+      };
+
+      try {
+        rec.start();
+      } catch (e) {
+        rowEl.classList.remove("listening");
+        btnEl.classList.remove("active");
+      }
+    }
+
+    function updateStats() {
+      let masteredSounds = 0;
+      let masteredWords = 0;
+      let totalWords = 0;
+
+      IPA_DATA.forEach(item => {
+        let soundDone = 0;
+        item.words.forEach(w => {
+          totalWords++;
+          if (progress[w.w] && progress[w.w] > 0) {
+            masteredWords++;
+            soundDone++;
+          }
+        });
+        if (soundDone > 0) masteredSounds++;
+
+        const card = document.getElementById(`card-${item.id}`);
+        const pill = document.getElementById(`pill-${item.id}`);
+        if (card && pill) {
+          if (soundDone === item.words.length) {
+            card.classList.add("mastered");
+            pill.className = "master-pill ok";
+            pill.textContent = `✓ ${soundDone}/${item.words.length} từ`;
+          } else if (soundDone > 0) {
+            card.classList.remove("mastered");
+            pill.className = "master-pill ok";
+            pill.textContent = `${soundDone}/${item.words.length} từ`;
+          } else {
+            card.classList.remove("mastered");
+            pill.className = "master-pill";
+            pill.textContent = `0/${item.words.length} từ`;
+          }
+        }
+      });
+
+      document.getElementById("stat-total").textContent = `${IPA_DATA.length} âm`;
+      document.getElementById("stat-mastered").textContent = `${masteredSounds} / ${IPA_DATA.length}`;
+      document.getElementById("stat-words").textContent = `${masteredWords} / ${totalWords}`;
+    }
+
+    function renderCard(item) {
+      const card = document.createElement("article");
+      card.className = "ipa-card";
+      card.id = `card-${item.id}`;
+
+      const badgeText = item.subtype === "long" ? "Nguyên âm dài" : item.subtype === "short" ? "Nguyên âm ngắn" : "Nguyên âm đôi";
+      const badgeCls = item.subtype === "long" ? "long" : item.subtype === "short" ? "short" : "diph";
+
+      card.innerHTML = `
+        <div class="card-head">
+          <div class="symbol-wrap">
+            <div class="ipa-symbol">${item.symbol}</div>
+            <div class="ipa-meta">
+              <h3>${item.name}</h3>
+              <div class="sub"><span class="badge ${badgeCls}">${badgeText}</span> · ${item.pos}</div>
+            </div>
+          </div>
+          <span class="master-pill" id="pill-${item.id}">0/${item.words.length} từ</span>
+        </div>
+        <div class="mouth-tip"><b>Khẩu hình:</b> ${item.tip}</div>
+        <div class="vn-warn"><b>Hay sai:</b> ${item.warn}</div>
+        <div class="words-list"></div>
+        <div class="feedback-line" id="fb-${item.id}">Bấm 🔊 để nghe mẫu hoặc 🎤 để tập đọc từng từ.</div>
+      `;
+
+      const listEl = card.querySelector(".words-list");
+      const fbEl = card.querySelector(`#fb-${item.id}`);
+
+      item.words.forEach(wObj => {
+        const row = document.createElement("div");
+        row.className = "word-row";
+        if (progress[wObj.w] > 0) row.classList.add("correct");
+
+        row.innerHTML = `
+          <div class="word-info">
+            <span class="word-en">${wObj.w}</span>
+            <span class="word-ipa">${wObj.ipa}</span>
+            <span class="word-vi">(${wObj.vi})</span>
+          </div>
+          <div class="word-actions">
+            <button class="mini-btn" type="button" title="Nghe mẫu">🔊</button>
+            <button class="mini-btn rec" type="button" title="Tập nói">🎤</button>
+          </div>
+        `;
+
+        const [listenBtn, recBtn] = row.querySelectorAll("button");
+        listenBtn.addEventListener("click", () => speakWord(wObj.w));
+        recBtn.addEventListener("click", () => {
+          recognizeWord(wObj.w, row, fbEl, recBtn, () => {
+            progress[wObj.w] = (progress[wObj.w] || 0) + 1;
+            saveProgress(progress);
+            updateStats();
+          });
+        });
+
+        listEl.appendChild(row);
+      });
+
+      return card;
+    }
+
+    function renderPairs() {
+      const grid = document.getElementById("grid-pairs");
+      grid.innerHTML = "";
+      MINIMAL_PAIRS.forEach((p, idx) => {
+        const card = document.createElement("article");
+        card.className = "pair-card";
+        card.innerHTML = `
+          <div class="pair-head">${p.title}</div>
+          <div class="pair-note">${p.note}</div>
+          <div class="pair-cols">
+            ${["a", "b"].map(k => `
+              <div class="pair-item" data-side="${k}">
+                <div><span class="word-en">${p[k].w}</span> <span class="word-ipa">${p[k].ipa}</span></div>
+                <div class="word-vi">${p[k].vi}</div>
+                <div class="pair-btns">
+                  <button class="mini-btn listen" type="button">🔊 Nghe</button>
+                  <button class="mini-btn rec" type="button">🎤 Nói</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+          <div class="feedback-line" id="pfb-${idx}" style="margin-top:8px;">Nghe A rồi B để cảm nhận sự khác biệt.</div>
+        `;
+        const fb = card.querySelector(`#pfb-${idx}`);
+        ["a", "b"].forEach(k => {
+          const itemEl = card.querySelector(`.pair-item[data-side="${k}"]`);
+          const listenBtn = itemEl.querySelector(".listen");
+          const recBtn = itemEl.querySelector(".rec");
+          listenBtn.addEventListener("click", () => speakWord(p[k].w));
+          recBtn.addEventListener("click", () => {
+            recognizeWord(p[k].w, itemEl, fb, recBtn, () => {
+              progress[p[k].w] = (progress[p[k].w] || 0) + 1;
+              saveProgress(progress);
+              updateStats();
+            });
+          });
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function init() {
+      const gMono = document.getElementById("grid-mono");
+      const gDiph = document.getElementById("grid-diph");
+      IPA_DATA.forEach(item => {
+        const card = renderCard(item);
+        if (item.type === "mono") gMono.appendChild(card);
+        else gDiph.appendChild(card);
+      });
+      renderPairs();
+      updateStats();
+
+      // Filter tabs
+      const tabs = document.querySelectorAll(".tab-btn");
+      const secMono = document.getElementById("sec-mono");
+      const secDiph = document.getElementById("sec-diph");
+      const secPairs = document.getElementById("sec-pairs");
+
+      tabs.forEach(btn => {
+        btn.addEventListener("click", () => {
+          tabs.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const f = btn.dataset.filter;
+          secMono.classList.toggle("hidden", f === "diph" || f === "pairs");
+          secDiph.classList.toggle("hidden", f === "mono" || f === "pairs");
+          secPairs.classList.toggle("hidden", f === "mono" || f === "diph");
+        });
+      });
+
+      // Reset progress
+      document.getElementById("btn-reset").addEventListener("click", () => {
+        if (!confirm("Xoá toàn bộ tiến độ luyện phát âm IPA?")) return;
+        progress = {};
+        saveProgress(progress);
+        document.querySelectorAll(".word-row, .pair-item").forEach(el => el.classList.remove("correct", "wrong", "listening"));
+        updateStats();
+      });
+
+      // Theme toggle
+      const themeBtn = document.getElementById("btn-theme");
+      function syncThemeBtn() {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        themeBtn.textContent = isDark ? "☀️ Giao diện sáng" : "🌙 Giao diện tối";
+      }
+      syncThemeBtn();
+      themeBtn.addEventListener("click", () => {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        const next = isDark ? "light" : "dark";
+        if (next === "dark") document.documentElement.setAttribute("data-theme", "dark");
+        else document.documentElement.removeAttribute("data-theme");
+        try { localStorage.setItem("theme", next); } catch (e) {}
+        syncThemeBtn();
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
