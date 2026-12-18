@@ -102,6 +102,11 @@
       border-color: var(--accent);
       color: var(--accent);
     }
+    .btn-pill.on {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
 
     .hero {
       background: var(--card);
@@ -566,6 +571,7 @@
           <option value="en-US" selected>Anh - Mỹ (US)</option>
           <option value="en-GB">Anh - Anh (UK)</option>
         </select>
+        <button class="btn-pill on" id="btn-loop" type="button" title="Tự động giữ mic nghe lại liên tục để thử lại không cần bấm">🔁 Giữ mic: BẬT</button>
       </div>
     </div>
 
@@ -993,6 +999,7 @@
     ];
 
     const STORAGE_KEY = "ipa_practice_progress_v1";
+    const KEEP_MIC_KEY = "ipa_keep_mic_v1";
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
     function loadProgress() {
@@ -1010,7 +1017,26 @@
     }
 
     let progress = loadProgress();
-    let activeRec = null;
+    let keepMic = (() => {
+      try {
+        const v = localStorage.getItem(KEEP_MIC_KEY);
+        return v === null ? true : v === "1";
+      } catch (e) { return true; }
+    })();
+    let activeSession = null;
+
+    function stopListening() {
+      if (!activeSession) return;
+      const s = activeSession;
+      activeSession = null;
+      if (s.timer) clearTimeout(s.timer);
+      if (s.rec) {
+        try { s.rec.abort(); } catch (e) {}
+      }
+      s.rowEl.classList.remove("listening");
+      s.btnEl.classList.remove("active");
+      s.btnEl.textContent = s.idleLabel;
+    }
 
     function speakWord(text) {
       if (!("speechSynthesis" in window)) {
@@ -1039,71 +1065,129 @@
         feedbackEl.textContent = "Trình duyệt chưa hỗ trợ chấm nói (hãy dùng Chrome hoặc Edge).";
         return;
       }
-      if (activeRec) {
-        try { activeRec.abort(); } catch (e) {}
-        activeRec = null;
+
+      // Clicking the currently active button stops the loop
+      if (activeSession && activeSession.btnEl === btnEl) {
+        stopListening();
+        feedbackEl.className = "feedback-line";
+        feedbackEl.textContent = "Đã dừng nghe.";
+        return;
       }
 
-      const rec = new SpeechRecognition();
-      activeRec = rec;
-      rec.lang = document.getElementById("accent-sel").value || "en-US";
-      rec.interimResults = false;
-      rec.maxAlternatives = 3;
+      stopListening();
 
-      rowEl.classList.remove("correct", "wrong");
-      rowEl.classList.add("listening");
-      btnEl.classList.add("active");
-      feedbackEl.className = "feedback-line";
-      feedbackEl.textContent = `Đang nghe... hãy đọc "${targetWord}"`;
+      const idleLabel = btnEl.dataset.idleLabel || btnEl.textContent;
+      btnEl.dataset.idleLabel = idleLabel;
 
-      let settled = false;
-      rec.onresult = (ev) => {
-        settled = true;
-        const first = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
-        const heardNorm = normalizeText(first);
-        const targetNorm = normalizeText(targetWord);
-        const tokens = heardNorm.split(" ");
-        const ok = heardNorm === targetNorm || tokens[0] === targetNorm;
+      const session = {
+        targetWord,
+        rowEl,
+        feedbackEl,
+        btnEl,
+        idleLabel,
+        onSuccess,
+        rec: null,
+        timer: null
+      };
+      activeSession = session;
 
-        rowEl.classList.remove("listening");
-        btnEl.classList.remove("active");
+      function startTurn() {
+        if (activeSession !== session) return;
 
-        if (ok) {
-          rowEl.classList.add("correct");
-          feedbackEl.className = "feedback-line ok";
-          feedbackEl.textContent = `✓ Chuẩn! Máy nghe: "${first}"`;
-          if (onSuccess) onSuccess();
-        } else {
-          rowEl.classList.add("wrong");
-          feedbackEl.className = "feedback-line err";
-          feedbackEl.textContent = `Chưa khớp ("${first || "..."}") — thử lại nhé!`;
+        const rec = new SpeechRecognition();
+        session.rec = rec;
+        rec.lang = document.getElementById("accent-sel").value || "en-US";
+        rec.interimResults = false;
+        rec.maxAlternatives = 3;
+
+        rowEl.classList.remove("wrong");
+        rowEl.classList.add("listening");
+        btnEl.classList.add("active");
+        btnEl.textContent = "⏹";
+        feedbackEl.className = "feedback-line";
+        feedbackEl.textContent = keepMic
+          ? `Đang giữ mic... đọc "${targetWord}" (bấm ⏹ để dừng)`
+          : `Đang nghe... hãy đọc "${targetWord}"`;
+
+        let settled = false;
+        let fatalError = false;
+
+        function scheduleNext() {
+          if (!keepMic || fatalError || activeSession !== session) {
+            if (activeSession === session) stopListening();
+            return;
+          }
+          session.timer = setTimeout(() => {
+            startTurn();
+          }, 650);
         }
-      };
 
-      rec.onerror = (ev) => {
-        settled = true;
-        rowEl.classList.remove("listening");
-        btnEl.classList.remove("active");
-        feedbackEl.className = "feedback-line err";
-        feedbackEl.textContent = ev.error === "not-allowed"
-          ? "Bạn chưa cấp quyền micro."
-          : `Không nghe rõ (${ev.error}). Thử nói to và rõ hơn.`;
-      };
+        rec.onresult = (ev) => {
+          settled = true;
+          if (activeSession !== session) return;
+          const first = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
+          const heardNorm = normalizeText(first);
+          const targetNorm = normalizeText(targetWord);
+          const tokens = heardNorm.split(" ");
+          const ok = heardNorm === targetNorm || tokens[0] === targetNorm;
 
-      rec.onend = () => {
-        activeRec = null;
-        if (!settled) {
           rowEl.classList.remove("listening");
-          btnEl.classList.remove("active");
-        }
-      };
 
-      try {
-        rec.start();
-      } catch (e) {
-        rowEl.classList.remove("listening");
-        btnEl.classList.remove("active");
+          if (ok) {
+            rowEl.classList.remove("wrong");
+            rowEl.classList.add("correct");
+            feedbackEl.className = "feedback-line ok";
+            feedbackEl.textContent = keepMic
+              ? `✓ Chuẩn! ("${first}") — đọc tiếp hoặc bấm ⏹ để dừng`
+              : `✓ Chuẩn! Máy nghe: "${first}"`;
+            if (onSuccess) onSuccess();
+          } else {
+            rowEl.classList.remove("correct");
+            rowEl.classList.add("wrong");
+            feedbackEl.className = "feedback-line err";
+            feedbackEl.textContent = keepMic
+              ? `Chưa khớp ("${first || "..."}") — đọc lại ngay...`
+              : `Chưa khớp ("${first || "..."}") — thử lại nhé!`;
+          }
+        };
+
+        rec.onerror = (ev) => {
+          settled = true;
+          if (activeSession !== session) return;
+          rowEl.classList.remove("listening");
+          if (ev.error === "not-allowed" || ev.error === "service-not-allowed" || ev.error === "audio-capture") {
+            fatalError = true;
+            feedbackEl.className = "feedback-line err";
+            feedbackEl.textContent = ev.error === "not-allowed"
+              ? "Bạn chưa cấp quyền micro."
+              : `Lỗi micro (${ev.error}).`;
+            stopListening();
+            return;
+          }
+          feedbackEl.className = "feedback-line err";
+          feedbackEl.textContent = keepMic
+            ? `Chưa nghe rõ (${ev.error}) — đang nghe lại...`
+            : `Không nghe rõ (${ev.error}). Thử nói to và rõ hơn.`;
+        };
+
+        rec.onend = () => {
+          if (activeSession !== session) return;
+          rowEl.classList.remove("listening");
+          if (!settled && !keepMic) {
+            stopListening();
+            return;
+          }
+          scheduleNext();
+        };
+
+        try {
+          rec.start();
+        } catch (e) {
+          stopListening();
+        }
       }
+
+      startTurn();
     }
 
     function updateStats() {
@@ -1301,6 +1385,20 @@
         saveProgress(progress);
         document.querySelectorAll(".word-row, .pair-item").forEach(el => el.classList.remove("correct", "wrong", "listening"));
         updateStats();
+      });
+
+      // Keep-mic loop toggle
+      const loopBtn = document.getElementById("btn-loop");
+      function syncLoopBtn() {
+        loopBtn.classList.toggle("on", keepMic);
+        loopBtn.textContent = keepMic ? "🔁 Giữ mic: BẬT" : "🔁 Giữ mic: TẮT";
+      }
+      syncLoopBtn();
+      loopBtn.addEventListener("click", () => {
+        keepMic = !keepMic;
+        try { localStorage.setItem(KEEP_MIC_KEY, keepMic ? "1" : "0"); } catch (e) {}
+        if (!keepMic) stopListening();
+        syncLoopBtn();
       });
 
       // Theme toggle
