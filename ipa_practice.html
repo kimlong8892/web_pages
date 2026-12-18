@@ -402,6 +402,54 @@
     .feedback-line.ok { color: var(--green); font-weight: 600; }
     .feedback-line.err { color: var(--amber); font-weight: 600; }
 
+    .video-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+    .video-btn {
+      border: 1px solid var(--border);
+      background: var(--card-sub);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+    }
+    .video-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .video-btn.open {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .video-box {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid var(--border);
+    }
+    .video-box iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
     /* Minimal pairs */
     .pairs-grid {
       display: grid;
@@ -558,6 +606,8 @@
         pos: "Trước · Cao · Dẹt môi",
         tip: "Kéo khóe miệng sang hai bên như đang cười mỉm, lưỡi nâng cao sát vòm trên, kéo dài hơi.",
         warn: "Hay bị đọc ngắn thành /ɪ/ → làm 'sheep' nghe thành 'ship', 'leave' thành 'live'.",
+        vid: "PIu5WDIco0I",
+        vtitle: "Sounds American: Vowel /iː/",
         words: [
           { w: "sheep", ipa: "/ʃiːp/", vi: "con cừu" },
           { w: "seat", ipa: "/siːt/", vi: "chỗ ngồi" },
@@ -573,6 +623,8 @@
         pos: "Trước · Hơi cao · Thả lỏng",
         tip: "Môi thả lỏng hoàn toàn (không cười), phát âm dứt khoát giữa 'i' và 'ê' trong cổ họng.",
         warn: "Đừng đọc giống 'i' tiếng Việt kéo dài; âm này cực ngắn và hơi trầm hơn /iː/.",
+        vid: "Ok_HG-0lNCA",
+        vtitle: "Sounds American: Vowel /ɪ/",
         words: [
           { w: "ship", ipa: "/ʃɪp/", vi: "con tàu" },
           { w: "sit", ipa: "/sɪt/", vi: "ngồi" },
@@ -588,6 +640,8 @@
         pos: "Sau · Hơi cao · Hơi tròn môi",
         tip: "Môi hơi chúm nhẹ và thả lỏng (không chu nhọn), âm phát ra ngắn giữa 'u' và 'ư'.",
         warn: "Hay đọc thành 'u' dài của tiếng Việt làm 'pull' giống 'pool', 'full' giống 'fool'.",
+        vid: "moLTR-dLQQY",
+        vtitle: "Sounds American: Vowel /ʊ/",
         words: [
           { w: "book", ipa: "/bʊk/", vi: "quyển sách" },
           { w: "good", ipa: "/ɡʊd/", vi: "tốt" },
@@ -603,6 +657,8 @@
         pos: "Sau · Cao · Tròn môi căng",
         tip: "Chu môi tròn nhỏ như đang huýt sáo, cuống lưỡi nâng lên cao, giữ âm dài.",
         warn: "Phải chu môi rõ và giữ hơi dài hơn hẳn /ʊ/.",
+        vid: "lkM6CKBM2ns",
+        vtitle: "Sounds American: Vowel /uː/",
         words: [
           { w: "pool", ipa: "/puːl/", vi: "hồ bơi" },
           { w: "food", ipa: "/fuːd/", vi: "thức ăn" },
@@ -618,6 +674,8 @@
         pos: "Trước · Vừa · Miệng mở vừa",
         tip: "Mở miệng tự nhiên vừa phải, lưỡi đặt ở giữa, phát âm gần giống 'e' tiếng Việt nhưng gọn và dứt.",
         warn: "Không mở hàm quá to như /æ/ (dễ nhầm 'bed' với 'bad', 'men' với 'man').",
+        vid: "OLG3cCLcNiI",
+        vtitle: "Sounds American: Vowel /ɛ/",
         words: [
           { w: "bed", ipa: "/bed/", vi: "cái giường" },
           { w: "men", ipa: "/men/", vi: "những người đàn ông" },
@@ -633,6 +691,8 @@
         pos: "Giữa · Thả lỏng hoàn toàn",
         tip: "Âm phổ biến nhất tiếng Anh! Thả lỏng môi, lưỡi, hàm — bật nhẹ một tiếng 'ơ' cực ngắn, không nhấn.",
         warn: "Người Việt hay đọc rõ từng nguyên âm không trọng âm thay vì lướt về /ə/ (vd: 'about' đọc rõ 'a-bao').",
+        vid: "m1mDSUSwNls",
+        vtitle: "Sounds American: Schwa /ə/",
         words: [
           { w: "about", ipa: "/əˈbaʊt/", vi: "về, khoảng" },
           { w: "teacher", ipa: "/ˈtiːtʃə(r)/", vi: "giáo viên" },
@@ -648,6 +708,8 @@
         pos: "Giữa · Vừa · Kéo dài",
         tip: "Môi hơi mở tự nhiên, kéo dài âm 'ơ' trầm; giọng Mỹ cong nhẹ đầu lưỡi lên (nhưng không chạm vòm).",
         warn: "Tránh đọc như 'ơ' ngắn tiếng Việt hoặc thiếu độ cong lưỡi ở các từ có 'ir/er/ur/or'.",
+        vid: "Ehn6XixUBKs",
+        vtitle: "Rachel's English: Vowel /ɜːr/",
         words: [
           { w: "work", ipa: "/wɜːrk/", vi: "làm việc" },
           { w: "bird", ipa: "/bɜːrd/", vi: "con chim" },
@@ -663,6 +725,8 @@
         pos: "Sau · Vừa · Tròn môi",
         tip: "Môi tròn hơi chu về phía trước, hạ hàm nhẹ, kéo dài âm 'o' sâu trong khoang miệng.",
         warn: "Dễ nhầm với /ɒ/ hoặc /əʊ/ (vd: 'caught' vs 'coat', 'walk' vs 'work').",
+        vid: "KHllC40_u1Q",
+        vtitle: "BBC Learning English: Vowel /ɔː/",
         words: [
           { w: "door", ipa: "/dɔː(r)/", vi: "cửa" },
           { w: "walk", ipa: "/wɔːk/", vi: "đi bộ" },
@@ -678,6 +742,8 @@
         pos: "Trước · Thấp · Mở rộng hàm",
         tip: "Hạ hàm dưới xuống sâu, mở miệng rộng theo chiều dọc lẫn ngang, ép đầu lưỡi chạm răng dưới, phát âm lai giữa 'a' và 'e'.",
         warn: "Lỗi kinh điển: đọc thành /e/ làm 'bad' giống 'bed', 'man' giống 'men'. Phải hạ hàm thật thấp!",
+        vid: "mynucZiy-Ug",
+        vtitle: "Sounds American: Vowel /æ/",
         words: [
           { w: "bad", ipa: "/bæd/", vi: "tệ" },
           { w: "man", ipa: "/mæn/", vi: "đàn ông" },
@@ -693,6 +759,8 @@
         pos: "Giữa-sau · Hơi thấp · Ngắn",
         tip: "Miệng mở vừa tự nhiên, lưỡi thả lỏng ở giữa, bật hơi ngắn từ bụng giống giữa 'ă' và 'â'.",
         warn: "Hay bị đọc thành 'u' hoặc 'a' dài (vd: 'cut' ≠ 'cat', 'study' đọc 'sờ-ta-đi' thay vì /ˈstʌdi/).",
+        vid: "X1utTZqC3AI",
+        vtitle: "Sounds American: Vowel /ʌ/",
         words: [
           { w: "cup", ipa: "/kʌp/", vi: "cái cốc" },
           { w: "love", ipa: "/lʌv/", vi: "yêu" },
@@ -708,6 +776,8 @@
         pos: "Sau · Thấp · Thả lỏng",
         tip: "Mở miệng rộng thoải mái như khi bác sĩ khám họng nói 'Aaa', hạ lưỡi thấp, kéo dài âm từ sâu trong họng.",
         warn: "Đừng đọc hẹp và ngắn như 'a' tiếng Việt; hãy mở họng sâu và giữ hơi dài.",
+        vid: "uDHMuMQdBNw",
+        vtitle: "BBC Learning English: Vowel /ɑː/",
         words: [
           { w: "car", ipa: "/kɑːr/", vi: "xe hơi" },
           { w: "start", ipa: "/stɑːrt/", vi: "bắt đầu" },
@@ -723,6 +793,8 @@
         pos: "Sau · Thấp · Hơi tròn môi",
         tip: "Hạ hàm thấp, môi hơi tròn nhẹ, phát âm 'o' thật ngắn và dứt khoát (ở giọng Mỹ thường mở rộng hơn thành /ɑː/).",
         warn: "Tránh kéo dài thành /ɔː/ hoặc khép môi quá kín.",
+        vid: "MAk-XtHsyzM",
+        vtitle: "BBC Learning English: Vowel /ɒ/",
         words: [
           { w: "hot", ipa: "/hɒt/", vi: "nóng" },
           { w: "stop", ipa: "/stɒp/", vi: "dừng lại" },
@@ -740,6 +812,8 @@
         pos: "Lướt lên trước",
         tip: "Bắt đầu bằng /e/ rõ rồi lướt nhanh lên /ɪ/ (gần như 'êy'). Miệng hơi khép lại ở cuối âm.",
         warn: "Người Việt hay đọc cụt thành 'ê' (vd: 'make' đọc 'mếk', 'name' đọc 'nêm') thiếu phần lướt /ɪ/.",
+        vid: "0RXzfRcjk-s",
+        vtitle: "Sounds American: Diphthong /eɪ/",
         words: [
           { w: "make", ipa: "/meɪk/", vi: "làm" },
           { w: "name", ipa: "/neɪm/", vi: "tên" },
@@ -755,6 +829,8 @@
         pos: "Lướt lên trước",
         tip: "Mở miệng rộng ở /a/ rồi nâng lưỡi lướt lên /ɪ/ (gần như 'ai' nhưng giữ rõ phần lướt ở cuối).",
         warn: "Không nuốt âm cuối sau /aɪ/ (vd: 'time' phải khép môi /m/, 'like' phải bật /k/).",
+        vid: "rbQtAWNFy2I",
+        vtitle: "Rachel's English: Diphthong /aɪ/",
         words: [
           { w: "time", ipa: "/taɪm/", vi: "thời gian" },
           { w: "like", ipa: "/laɪk/", vi: "thích" },
@@ -770,6 +846,8 @@
         pos: "Lướt lên trước",
         tip: "Tròn môi phát âm /ɔ/ rồi dẹt dần sang hai bên lướt lên /ɪ/ (gần như 'oi').",
         warn: "Giữ âm đầu đủ tròn trước khi chuyển sang /ɪ/.",
+        vid: "ZfjPBN22mK8",
+        vtitle: "Sounds American: Diphthong /ɔɪ/",
         words: [
           { w: "boy", ipa: "/bɔɪ/", vi: "cậu bé" },
           { w: "voice", ipa: "/vɔɪs/", vi: "giọng nói" },
@@ -785,6 +863,8 @@
         pos: "Lướt lên sau",
         tip: "Bắt đầu ở /ə/ (hoặc /o/) miệng thả lỏng, sau đó chu môi tròn dần lướt sang /ʊ/ (gần như 'âu' hoặc 'ôu').",
         warn: "Lỗi cực phổ biến: đọc cứng thành 'ô' tiếng Việt ('go' thành 'gô', 'know' thành 'nô') mà không chu môi ở cuối.",
+        vid: "4kPJLHiiGdU",
+        vtitle: "Sounds American: Diphthong /oʊ/",
         words: [
           { w: "go", ipa: "/ɡəʊ/", vi: "đi" },
           { w: "know", ipa: "/nəʊ/", vi: "biết" },
@@ -800,6 +880,8 @@
         pos: "Lướt lên sau",
         tip: "Mở miệng rộng ở /a/ rồi nhanh chóng chu tròn môi lướt sang /ʊ/ (gần như 'ao' nhưng cuối âm tròn môi).",
         warn: "Đọc nhẹ phần /ʊ/ ở cuối, tránh đọc bẹt thành 'ao' quá gắt.",
+        vid: "-V690OA75bA",
+        vtitle: "Sounds American: Diphthong /aʊ/",
         words: [
           { w: "now", ipa: "/naʊ/", vi: "bây giờ" },
           { w: "about", ipa: "/əˈbaʊt/", vi: "về" },
@@ -815,6 +897,8 @@
         pos: "Lướt về giữa",
         tip: "Bắt đầu bằng /ɪ/ ngắn rồi thả lỏng lưỡi lướt về /ə/ (giọng Mỹ thêm cong lưỡi /r/ ở cuối).",
         warn: "Hay bị đọc thành 'ia' kéo dài không thả lỏng về /ə/.",
+        vid: "vC0h4S0YPJc",
+        vtitle: "BBC Learning English: Diphthong /ɪə/",
         words: [
           { w: "here", ipa: "/hɪə(r)/", vi: "ở đây" },
           { w: "near", ipa: "/nɪə(r)/", vi: "gần" },
@@ -830,6 +914,8 @@
         pos: "Lướt về giữa",
         tip: "Phát âm /e/ hơi mở rồi lướt nhẹ về /ə/ (giọng Mỹ cong lưỡi /r/ ở cuối).",
         warn: "Không đọc thành 'e' cụt; cần có độ lướt nhẹ vào giữa khoang miệng.",
+        vid: "0J7-5maJJIk",
+        vtitle: "BBC Learning English: Diphthong /eə/",
         words: [
           { w: "there", ipa: "/ðeə(r)/", vi: "ở đó" },
           { w: "share", ipa: "/ʃeə(r)/", vi: "chia sẻ" },
@@ -845,6 +931,8 @@
         pos: "Lướt về giữa",
         tip: "Bắt đầu với /ʊ/ hơi tròn môi rồi thả lỏng lướt về /ə/ (giọng Mỹ thường đọc /ʊr/ hoặc /ɔːr/).",
         warn: "Chú ý chuyển từ môi hơi tròn sang thả lỏng tự nhiên.",
+        vid: "nHSqluHrD-U",
+        vtitle: "BBC Learning English: Diphthong /ʊə/",
         words: [
           { w: "tour", ipa: "/tʊə(r)/", vi: "chuyến tham quan" },
           { w: "sure", ipa: "/ʃʊə(r)/", vi: "chắc chắn" },
@@ -1081,10 +1169,28 @@
         <div class="vn-warn"><b>Hay sai:</b> ${item.warn}</div>
         <div class="words-list"></div>
         <div class="feedback-line" id="fb-${item.id}">Bấm 🔊 để nghe mẫu hoặc 🎤 để tập đọc từng từ.</div>
+        <div class="video-bar">
+          <button class="video-btn toggle-vid" type="button">🎬 Video hướng dẫn</button>
+          <a class="video-btn" href="https://www.youtube.com/watch?v=${item.vid}" target="_blank" rel="noopener">↗ YouTube</a>
+        </div>
+        <div class="video-slot"></div>
       `;
 
       const listEl = card.querySelector(".words-list");
       const fbEl = card.querySelector(`#fb-${item.id}`);
+      const vidBtn = card.querySelector(".toggle-vid");
+      const vidSlot = card.querySelector(".video-slot");
+
+      vidBtn.addEventListener("click", () => {
+        const isOpen = vidBtn.classList.toggle("open");
+        if (isOpen) {
+          vidBtn.textContent = "✕ Đóng video";
+          vidSlot.innerHTML = `<div class="video-box"><iframe src="https://www.youtube.com/embed/${item.vid}?rel=0" title="${item.vtitle}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
+        } else {
+          vidBtn.textContent = "🎬 Video hướng dẫn";
+          vidSlot.innerHTML = "";
+        }
+      });
 
       item.words.forEach(wObj => {
         const row = document.createElement("div");
