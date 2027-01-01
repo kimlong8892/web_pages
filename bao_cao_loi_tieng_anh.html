@@ -1,27 +1,38 @@
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Báo cáo lỗi tiếng Anh – @longnguyen9201code</title>
 <style>
-:root{--bg:#0f1420;--card:#171e2e;--line:#27314a;--tx:#e6ebf5;--mut:#93a0ba;--ac:#ffd166;--bad:#ff6b6b;--ok:#5ad19a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 -apple-system,Segoe UI,Roboto,sans-serif}
-.wrap{max-width:1100px;margin:0 auto;padding:24px}
-h1{font-size:26px;margin:0 0 4px}h2{margin:32px 0 12px;font-size:20px;border-bottom:1px solid var(--line);padding-bottom:6px}
-.mut{color:var(--mut)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
-.big{font-size:30px;font-weight:700;color:var(--ac)}
-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600;font-size:13px}
-details.v{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0}
-details.v>summary{cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;list-style:none}
+:root{color-scheme:light dark;
+--bg:#EEF2FF;--card:#fff;--surface2:#F5F7FF;--line:#C7D2FE;--tx:#1E1B4B;--mut:#475569;
+--ac:#4F46E5;--ok:#15803D;--ok-bg:#DCFCE7;--bad:#B91C1C;--bad-bg:#FEE2E2;--warn:#92400E;--warn-bg:#FEF3C7;
+--shadow:0 1px 2px rgba(30,27,75,.06),0 4px 14px rgba(30,27,75,.06)}
+@media(prefers-color-scheme:dark){:root{
+--bg:#0E1224;--card:#171C33;--surface2:#1D2342;--line:#2B3358;--tx:#E8EAFE;--mut:#A5B0CF;
+--ac:#818CF8;--ok:#4ADE80;--ok-bg:#16402A;--bad:#FCA5A5;--bad-bg:#4A1F2A;--warn:#FCD34D;--warn-bg:#40361A;--shadow:none}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px}
+h1{font-size:clamp(1.4rem,4vw,2rem);line-height:1.25;margin:0 0 6px}
+h2{margin:32px 0 12px;font-size:1.2rem;border-bottom:1px solid var(--line);padding-bottom:8px}
+.mut{color:var(--mut)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.big{font-size:1.9rem;font-weight:800;color:var(--ac);margin-top:4px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:13px;background:var(--surface2)}
+tr:last-child td{border-bottom:0}
+details.v{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0;box-shadow:var(--shadow)}
+details.v>summary{cursor:pointer;padding:14px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;list-style:none}
 details.v>summary::-webkit-details-marker{display:none}
-.badge{padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;background:#26324f}
-.s-hi{background:#1d4d3a;color:#8ef0c0}.s-mid{background:#4b4320;color:#ffe08a}.s-lo{background:#5a2330;color:#ffb3bd}
-.body{padding:4px 16px 16px;border-top:1px solid var(--line)}
-mark{background:#5a2330;color:#ffd7dc;padding:0 3px;border-radius:4px}
+.badge{padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--surface2);color:var(--tx);border:1px solid var(--line)}
+.s-hi{background:var(--ok-bg);color:var(--ok);border-color:transparent}.s-mid{background:var(--warn-bg);color:var(--warn);border-color:transparent}.s-lo{background:var(--bad-bg);color:var(--bad);border-color:transparent}
+.body{padding:8px 16px 16px;border-top:1px solid var(--line)}
+mark{background:var(--bad-bg);color:var(--bad);padding:1px 5px;border-radius:5px;font-weight:600}
 .fix{color:var(--ok);font-weight:600}
-.chip{display:inline-block;background:#26324f;border-radius:8px;padding:3px 8px;margin:2px;font-size:13px}
-.tx{background:#0f1626;border:1px solid var(--line);border-radius:8px;padding:10px;max-height:220px;overflow:auto;color:#c4cde0;font-size:14px}
-input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:15px}
-a{color:#7cc4ff}.ctx{color:var(--mut);font-size:13px}
+.chip{display:inline-block;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:3px 9px;margin:3px 3px 3px 0;font-size:13px}
+.tx{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:12px;max-height:240px;overflow:auto;color:var(--tx);font-size:14px;line-height:1.6}
+input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:15px;box-shadow:var(--shadow)}
+input:focus{outline:2px solid var(--ac);outline-offset:1px}
+a{color:var(--ac);text-underline-offset:3px}.ctx{color:var(--mut);font-size:13px}
 </style></head><body><div class="wrap">
 <h1>Báo cáo lỗi &amp; cách sửa tiếng Anh</h1><div class='mut'>Kênh TikTok @longnguyen9201code · 129 video có tiếng nói · tạo 2027-01-01</div>
 <p class='mut'>Phương pháp: phiên âm bằng Whisper (large-v3-turbo), đo độ tin cậy từng từ (phát âm), đếm từ đệm, và quét các mẫu lỗi ngữ pháp bằng quy tắc. Đây là chấm tự động nên có thể sót lỗi hoặc báo nhầm; hãy nghe lại ở mốc thời gian được ghi.</p>
